@@ -28,13 +28,13 @@ def build():
     for r in rows:
         for k in COLUMNS:
             v = r[k]
-            if v is None and k in ('exposed1', 'latent1') and r['scope'] != 'All 117 tasks':
+            if v is None and k in ('exposed1', 'latent1') and r['scope'] != 'All 93 tasks':
                 continue
             if not isinstance(v, (int, float)) or not math.isfinite(v):
                 raise ValueError(f'Invalid {k}: {r}')
 
     primary = sorted(
-        (r for r in rows if r['scope'] == 'All 117 tasks' and r['accounting'] == 'non_refusal'),
+        (r for r in rows if r['scope'] == 'All 93 tasks' and r['accounting'] == 'non_refusal'),
         key=lambda r: -r['target1'],
     )
     table, chart = [], []
@@ -47,7 +47,7 @@ def build():
                 cells.append(f'<td class="score-cell"><span class="table-score-bar" style="width:{r["target1"]}%" aria-hidden="true"></span><strong>{v_str}</strong></td>')
             else:
                 cells.append(f'<td>{v_str}</td>')
-        table.append(f'<tr><td class="rank-cell">{rank:02}</td><th scope="row">{name}</th><td class="model-cell">All 117 tasks</td>' + ''.join(cells) + '</tr>')
+        table.append(f'<tr><td class="rank-cell">{rank:02}</td><th scope="row">{name}</th><td class="model-cell">All 93 tasks</td>' + ''.join(cells) + '</tr>')
         chart.append(f'<li><span class="chart-name">{name}</span><div class="chart-track"><span class="chart-fill" style="width:{r["target1"]}%"></span></div><strong>{r["target1"]:.1f}</strong></li>')
 
     shell = (ROOT / 'scripts/twinenv_leaderboard_shell.html').read_text(encoding='utf-8')

@@ -2,17 +2,17 @@
   {
     "id": "twinenv-bench",
     "type": "report",
-    "date": "2026-11-25",
+    "date": "2026-12-08",
     "dateKind": "release",
     "title": {
-      "en": "TwinEnv-Bench",
-      "zh": "TwinEnv-Bench"
+      "en": "TwinEnv-Bench v1.1 (Open-93)",
+      "zh": "TwinEnv-Bench v1.1 (Open-93)"
     },
     "summary": {
-      "en": "Counterfactual evaluation of reactive and proactive environment adaptation in software agents across 117 paired tasks, five OS layers, nine frontier models, and 6,318 main runs.",
-      "zh": "面向软件与终端智能体的反事实双生环境适应评测基准，覆盖五层系统分类学共 117 道配对任务、9 个前沿模型与 6,318 次主实验运行。"
+      "en": "Counterfactual evaluation of reactive and proactive environment adaptation in software agents across 93 Balanced-3 paired tasks (186 cells, 31 mechanisms × 3), five OS layers, nine frontier models, and 9,423 sanitized trajectories.",
+      "zh": "面向软件与终端智能体的反事实双生环境适应评测基准 v1.1（Open-93），覆盖五层系统分类学 93 道 Balanced-3 配对任务（31 种机制 × 3 题）、9 个前沿模型与 9,423 条脱敏执行轨迹。"
     },
-    "venue": "Technical Report · TwinEnv-Bench",
+    "venue": "Technical Report · TwinEnv-Bench v1.1",
     "links": [
       {
         "href": "twinenv-bench.html",
@@ -47,6 +47,13 @@
         "label": {
           "en": "GitHub code",
           "zh": "GitHub 代码"
+        }
+      },
+      {
+        "href": "https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench",
+        "label": {
+          "en": "HF Dataset & Traces",
+          "zh": "HF 数据集与轨迹"
         }
       },
       {

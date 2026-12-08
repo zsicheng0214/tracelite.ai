@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Counterfactual Environment Adaptation Leaderboard | TwinEnv-Bench</title>
-  <meta name="description" content="Compare nine frontier models across 117 paired baseline and single-variable shifted OS sandboxes in TwinEnv-Bench, spanning exposed vs. latent shifts, E1–E5 layers, Pass^3 reliability, and refusal-as-zero sensitivity.">
+  <meta name="description" content="Compare nine frontier models across 93 Balanced-3 paired baseline and single-variable shifted OS sandboxes in TwinEnv-Bench v1.1 (Open-93), spanning exposed vs. latent shifts, E1–E5 layers, Pass^3 reliability, and refusal-as-zero sensitivity.">
   <link rel="canonical" href="https://tracelite.ai/twinenv-leaderboard.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Counterfactual Environment Adaptation Leaderboard | TwinEnv-Bench">
-  <meta property="og:description" content="Nine frontier models across 117 paired tasks (234 cells) and 6,318 main runs. Compare Base@1, Target@1, Latent@1, Pass^3 reliability, and E1–E5 layers.">
+  <meta property="og:description" content="Nine frontier models across 93 Balanced-3 paired tasks (186 cells) and 5,022 main runs (9,423 total trajectories). Compare Base@1, Target@1, Latent@1, Pass^3 reliability, and E1–E5 layers.">
   <meta property="og:url" content="https://tracelite.ai/twinenv-leaderboard.html">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="images/favicon.png" type="image/png">
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/report.css?v=20261104">
   <link rel="stylesheet" href="assets/leaderboard.css?v=20260929">
   <script src="assets/site.js?v=20260930d" defer></script>
-  <script src="assets/twinenv-leaderboard.js?v=20261125" defer></script>
+  <script src="assets/twinenv-leaderboard.js?v=20261208" defer></script>
 </head>
 <body class="leaderboard-page">
   <a class="skip-link" href="#rankings" data-en="Skip to rankings" data-zh="跳转到排名">Skip to rankings</a>
@@ -36,19 +36,20 @@
       <div class="container">
         <p class="publication-label">TRACELITE AI <span> / </span> TWINENV-BENCH</p>
         <h1 data-en="Environment Adaptation Benchmark &amp; Leaderboard" data-zh="反事实环境适应评测与排行榜">Environment Adaptation Benchmark &amp; Leaderboard</h1>
-        <p class="lb-lead" data-en="Compare nine frontier models across 117 paired tasks (234 baseline and single-variable shifted sandboxes). Near-ceiling 95.1%–99.7% Base Pass@1 drops to 26.8%–67.1% Target Pass@1 and 14.5%–59.5% Pass^3 reliability." data-zh="在完全一致的 117 道反事实任务（234 个基线与单变量偏移双生单元）上对比九个前沿大模型：基线 95.1%–99.7% 的近满分表现骤降至目标环境 26.8%–67.1% 的单轮通过率与 14.5%–59.5% 的三轮稳健率。">Compare nine frontier models across 117 paired tasks (234 baseline and single-variable shifted sandboxes). Near-ceiling 95.1%–99.7% Base Pass@1 drops to 26.8%–67.1% Target Pass@1 and 14.5%–59.5% Pass^3 reliability.</p>
+        <p class="lb-lead" data-en="Compare nine frontier models across 93 Balanced-3 paired tasks (186 baseline and single-variable shifted sandboxes, Open-93 v1.1). Near-ceiling 96.8%–100.0% Base Pass@1 drops to 16.5%–59.7% conditional Target Pass@1 (42.4% Cond. / 41.2% E2E mean) and 6.5%–47.3% end-to-end Pass^3 reliability (up to 47.8%* conditional)." data-zh="在完全一致的 93 道 Balanced-3 反事实任务（186 个基线与单变量偏移双生单元，Open-93 v1.1）上对比九个前沿大模型：基线 96.8%–100.0% 的近满分表现骤降至目标环境 16.5%–59.7% 的单轮通过率（执行态均值 42.4% / 端到端 41.2%）与 6.5%–47.3% 的端到端三轮稳健率（执行态最高 47.8%*）。">Compare nine frontier models across 93 Balanced-3 paired tasks (186 baseline and single-variable shifted sandboxes, Open-93 v1.1). Near-ceiling 96.8%–100.0% Base Pass@1 drops to 16.5%–59.7% conditional Target Pass@1 (42.4% Cond. / 41.2% E2E mean) and 6.5%–47.3% end-to-end Pass^3 reliability (up to 47.8%* conditional).</p>
         <div class="publication-links">
           <a class="button dark" href="twinenv-bench.html"><span aria-hidden="true">↗</span><span data-en="Read the report" data-zh="阅读报告">Read the report</span></a>
           <a class="button light" href="papers/TwinEnv-Bench.pdf" target="_blank" rel="noopener noreferrer"><span data-en="PDF (EN)" data-zh="英文 PDF">PDF (EN)</span></a>
           <a class="button light" href="papers/TwinEnv-Bench-ZH.pdf" target="_blank" rel="noopener noreferrer"><span data-en="PDF (ZH)" data-zh="中文 PDF">PDF (ZH)</span></a>
           <a class="button light" href="https://github.com/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg> GitHub</a>
+          <a class="button light" href="https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><span data-en="HF Dataset (9,423 Traces)" data-zh="HF 数据集 (9,423 轨迹)">HF Dataset (9,423 Traces)</span></a>
           <a class="button light" href="#metrics"><span data-en="Understanding the metrics" data-zh="了解评分指标">Understanding the metrics</span><span aria-hidden="true">↓</span></a>
         </div>
         <dl class="study-stats">
-          <div><dt>117</dt><dd data-en="Counterfactual tasks" data-zh="反事实任务">Counterfactual tasks</dd></div>
-          <div><dt>59 / 58</dt><dd data-en="Exposed vs. latent" data-zh="显性 / 隐性偏移">Exposed vs. latent</dd></div>
+          <div><dt>93</dt><dd data-en="Balanced-3 tasks (Open-93)" data-zh="Balanced-3 反事实任务">Balanced-3 tasks (Open-93)</dd></div>
+          <div><dt>37 / 56</dt><dd data-en="Exposed vs. latent" data-zh="显性 / 隐性偏移">Exposed vs. latent</dd></div>
           <div><dt>9</dt><dd data-en="Frontier models" data-zh="前沿模型">Frontier models</dd></div>
-          <div><dt>6,318</dt><dd data-en="Completed main runs" data-zh="完结主实验轮次">Completed main runs</dd></div>
+          <div><dt>5,022</dt><dd data-en="Main trials (9,423 total)" data-zh="主实验轮次（总计 9,423）">Main trials (9,423 total)</dd></div>
         </dl>
       </div>
     </header>
@@ -62,7 +63,7 @@
         <noscript><p class="lb-notice">JavaScript is off. The nine-model primary non-refusal leaderboard is shown below. Download JSON for all OS-layer and refusal-as-zero slices.</p></noscript>
         <div class="lb-controls js-control" hidden>
           <div class="lb-view-switch" role="group" aria-label="Ranking view">
-            <button type="button" data-view="models" aria-pressed="true" data-en="By model (117 tasks)" data-zh="按模型汇总（117 题）">By model (117 tasks)</button>
+            <button type="button" data-view="models" aria-pressed="true" data-en="By model (93 tasks)" data-zh="按模型汇总（93 题）">By model (93 tasks)</button>
             <button type="button" data-view="layers" aria-pressed="false" data-en="Model × OS Layer" data-zh="模型 × 系统层级">Model × OS Layer</button>
           </div>
           <div class="lb-filters">
@@ -91,7 +92,7 @@
           <p class="lb-empty" id="chartEmpty" hidden data-en="No matching results. Try a different search or filter." data-zh="没有匹配结果，请调整搜索或筛选条件。">No matching results. Try a different search or filter.</p>
         </div>
         <div class="lb-table-heading">
-          <p id="resultStatus" role="status" aria-live="polite">9 models · All 117 tasks · Non-refusal executed</p>
+          <p id="resultStatus" role="status" aria-live="polite">9 models · All 93 tasks · Non-refusal executed</p>
           <div class="lb-table-actions js-control" hidden><button type="button" id="resetFilters" data-en="Reset filters" data-zh="重置筛选">Reset filters</button><button type="button" id="exportCsv" data-en="Export CSV ↓" data-zh="导出 CSV ↓">Export CSV ↓</button></div>
         </div>
         <div class="lb-scroll" tabindex="0" role="region" aria-label="Scrollable TwinEnv-Bench leaderboard results">
@@ -118,7 +119,7 @@
             </tbody>
           </table>
         </div>
-        <p class="lb-table-note" data-en="Scores are percentages. Note that Layer E2 has 24 exposed and 0 latent tasks, while Layer E5 has 0 exposed and 2 latent tasks (shown as —). Claude Opus 5.5 incurs 44/351 target API safety refusals (12.5%); the other 8 models incur zero target refusals." data-zh="得分单位为百分比。其中 E2 软件栈层含 24 道显性题、0 道隐性题，E5 状态层含 0 道显性题、2 道隐性题（无对应子集处标为 —）。Claude Opus 5.5 在 351 个目标轮次中有 44 轮接口安全拒答（12.5%），其余 8 个模型均为零目标拒答。">Scores are percentages. Note that Layer E2 has 24 exposed and 0 latent tasks, while Layer E5 has 0 exposed and 2 latent tasks (shown as —). Claude Opus 5.5 incurs 44/351 target API safety refusals (12.5%); the other 8 models incur zero target refusals.</p>
+        <p class="lb-table-note" data-en="Scores are percentages across Open-93 (93 Balanced-3 tasks; 3 tasks/mechanism across 31 mechanisms). Layer E5 has 0 exposed and 6 latent tasks (shown as —); E1–E4 contain both regimes. Under Non-refusal executed accounting, Pass@3 and Pass^3 strictly require all R = 3 executed repeats (Claude Opus 5.5 incurs 53/279 target refusals [19.0%], so its conditional Pass@3/Pass^3 cover n = 67 zero-refusal tasks; the other 8 models incur zero target refusals). 9-model mean: 42.4% Target@1 / 28.2% Pass^3 (Cond.) vs. 41.2% Target@1 / 26.8% Pass^3 (End-to-End)." data-zh="得分单位为百分比（Open-93 共 93 道 Balanced-3 均衡任务，31 种机制严格每机制 3 题）。E5 状态层含 0 道显性题、6 道隐性题（无对应子集处标为 —），E1–E4 均同时包含显隐两体制。非拒答执行态口径下 Pass@3 与 Pass^3 严格要求全部 R = 3 轮均执行（Claude Opus 5.5 目标端拒答 53/279 轮 [19.0%]，其执行态 Pass@3/Pass^3 覆盖 n = 67 道零拒答任务；其余 8 模型目标端均为零拒答）。9 模型均值：执行态 42.4% Target@1 / 28.2% Pass^3，端到端 41.2% Target@1 / 26.8% Pass^3。">Scores are percentages across Open-93 (93 Balanced-3 tasks; 3 tasks/mechanism across 31 mechanisms). Layer E5 has 0 exposed and 6 latent tasks (shown as —); E1–E4 contain both regimes. Under Non-refusal executed accounting, Pass@3 and Pass^3 strictly require all R = 3 executed repeats (Claude Opus 5.5 incurs 53/279 target refusals [19.0%], so its conditional Pass@3/Pass^3 cover n = 67 zero-refusal tasks; the other 8 models incur zero target refusals). 9-model mean: 42.4% Target@1 / 28.2% Pass^3 (Cond.) vs. 41.2% Target@1 / 26.8% Pass^3 (End-to-End).</p>
       </div>
     </section>
 
@@ -127,14 +128,14 @@
       <p class="section-intro" data-en="Counterfactual shift drops, exposure regimes, and multi-run reliability capture orthogonal facets of adaptation." data-zh="反事实偏移跌幅、显隐暴露体制与多轮一致稳健率分别刻画环境适应的不同侧面。">Counterfactual shift drops, exposure regimes, and multi-run reliability capture orthogonal facets of adaptation.</p>
       <div class="method-grid">
         <article><span class="step-number">01</span><h3 data-en="Base@1, Target@1 &amp; Δshift" data-zh="基线、目标通过率与偏移跌幅">Base@1, Target@1 &amp; Δshift</h3><p data-en="Base@1 measures single-run solve rate in the standard greenhouse container; Target@1 measures solve rate when a single verified OS property shifts. Δshift = Target@1 − Base@1 isolates adaptation loss." data-zh="Base@1 度量标准温室容器单轮通过率；Target@1 度量单一经核验系统属性偏移后的通过率；差值 Δshift = Target@1 − Base@1 纯粹剥离环境适应损失。">Base@1 measures single-run solve rate in the standard greenhouse container; Target@1 measures solve rate when a single verified OS property shifts. Δshift = Target@1 − Base@1 isolates adaptation loss.</p></article>
-        <article><span class="step-number">02</span><h3 data-en="Exposed vs. Latent regimes" data-zh="交互显性与生产隐性体制">Exposed vs. Latent regimes</h3><p data-en="Across 59 Exposed tasks, discrepancies surface as immediate sample errors; across 58 Latent tasks, sample runs pass silently while production constraints reside in cron, mounts, privileges, or quotas." data-zh="59 道交互显性题在试跑时直接报错；58 道生产隐性题在小样本上静默通过，约束潜伏于 cron 调度、挂载、权限或资源配额中，检验主动宿主侦察。">Across 59 Exposed tasks, discrepancies surface as immediate sample errors; across 58 Latent tasks, sample runs pass silently while production constraints reside in cron, mounts, privileges, or quotas.</p></article>
-        <article><span class="step-number">03</span><h3 data-en="Pass@3 vs. Pass^3 reliability" data-zh="乐观上限 Pass@3 与严苛稳健率 Pass^3">Pass@3 vs. Pass^3 reliability</h3><p data-en="Pass@3 requires at least one pass across three independent trials per task; strict production reliability Pass^3 requires consistent passes across every executed trial." data-zh="Pass@3 要求三轮独立运行至少成功一次；严苛生产稳健率 Pass^3 要求所有有效运行轮次全部成功，衡量生产可部署性。">Pass@3 requires at least one pass across three independent trials per task; strict production reliability Pass^3 requires consistent passes across every executed trial.</p></article>
+        <article><span class="step-number">02</span><h3 data-en="Exposed vs. Latent regimes" data-zh="交互显性与生产隐性体制">Exposed vs. Latent regimes</h3><p data-en="Across 37 Exposed tasks, discrepancies surface as immediate sample errors; across 56 Latent tasks, sample runs pass silently while production constraints reside in cron, mounts, privileges, or quotas." data-zh="37 道交互显性题在试跑时直接报错；56 道生产隐性题在小样本上静默通过，约束潜伏于 cron 调度、挂载、权限或资源配额中，检验主动宿主侦察。">Across 37 Exposed tasks, discrepancies surface as immediate sample errors; across 56 Latent tasks, sample runs pass silently while production constraints reside in cron, mounts, privileges, or quotas.</p></article>
+        <article><span class="step-number">03</span><h3 data-en="Pass@3 vs. Pass^3 reliability" data-zh="乐观上限 Pass@3 与严苛稳健率 Pass^3">Pass@3 vs. Pass^3 reliability</h3><p data-en="Pass@3 requires at least one pass across three independent trials per task; strict production reliability Pass^3 requires consistent passes across all R = 3 executed repeats." data-zh="Pass@3 要求三轮独立运行至少成功一次；严苛生产稳健率 Pass^3 要求全部 R = 3 轮执行全部成功，衡量生产可部署性。">Pass@3 requires at least one pass across three independent trials per task; strict production reliability Pass^3 requires consistent passes across all R = 3 executed repeats.</p></article>
       </div>
     </div></section>
 
     <section class="section"><div class="reading-width">
       <h2 data-en="Evaluation scope &amp; accounting" data-zh="评测范围与核算说明">Evaluation scope &amp; accounting</h2>
-      <p data-en="TwinEnv-Bench evaluates controlled micro-scale POSIX scripting, systems, and data-engineering tasks (median 22-line reference solution) across K = 3 repeats per cell (6,318 scheduled trials, 100% terminal completion). Primary rankings condition on non-refusal executed runs so provider gateway content-filter false positives are not conflated with sandbox errors, while the Refusal-as-0 selector scores all 351 target slots end-to-end." data-zh="TwinEnv-Bench 聚焦受控微尺度 POSIX 脚本、系统与数据工程任务（参考实现中位数 22 行），每单元独立运行 K = 3 轮（6,318 轮计划运行 100% 完结）。主口径基于非拒答有效运行以避免上游网关误拦截混同沙盒失误，同时可通过切换器实时查看将全部未执行拒答计为 0 分的端到端结果。">TwinEnv-Bench evaluates controlled micro-scale POSIX scripting, systems, and data-engineering tasks (median 22-line reference solution) across K = 3 repeats per cell (6,318 scheduled trials, 100% terminal completion). Primary rankings condition on non-refusal executed runs so provider gateway content-filter false positives are not conflated with sandbox errors, while the Refusal-as-0 selector scores all 351 target slots end-to-end.</p>
+      <p data-en="TwinEnv-Bench v1.1 (Open-93) evaluates 93 Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials / 4,920 executed; 9,423 total trajectories including causal ablation, mechanistic controls, and Codex CLI Harbor trials). Primary rankings condition on non-refusal executed runs, while the Refusal-as-0 selector scores all 279 target slots per model end-to-end." data-zh="TwinEnv-Bench v1.1（Open-93）评测 93 道 Balanced-3 均衡 POSIX 脚本、系统与数据工程任务，每单元独立运行 K = 3 轮（5,022 主实验计划轮次 / 4,920 有效执行；含因果消融、机理对照与 Codex CLI Harbor 评测共 9,423 条轨迹）。主口径基于非拒答有效运行，同时可通过切换器实时查看每模型全部 279 个目标槽位的拒答计零端到端结果。">TwinEnv-Bench v1.1 (Open-93) evaluates 93 Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials / 4,920 executed; 9,423 total trajectories including causal ablation, mechanistic controls, and Codex CLI Harbor trials). Primary rankings condition on non-refusal executed runs, while the Refusal-as-0 selector scores all 279 target slots per model end-to-end.</p>
       <p class="center"><a class="text-link" href="twinenv-bench.html#protocol"><span data-en="Read the full evaluation protocol →" data-zh="阅读完整评测与核算协议 →">Read the full evaluation protocol →</span></a></p>
     </div></section>
   </main>

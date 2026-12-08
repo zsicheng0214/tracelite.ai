@@ -232,7 +232,7 @@ def run(root):
     twinenv = pages.get('/twinenv-bench.html')
     if twinenv:
         name = 'twinenv-bench.html'
-        for key, value in [('citation_title', TWINENV_TITLE), ('citation_publication_date', '2026/11/25')]:
+        for key, value in [('citation_title', TWINENV_TITLE), ('citation_publication_date', '2026/12/08')]:
             check.require(twinenv.meta(key) == [value], name, key + ' must equal ' + value)
         check.require(twinenv.meta('citation_author') == ['TraceLite AI'], name,
                       'citation_author must equal TraceLite AI')

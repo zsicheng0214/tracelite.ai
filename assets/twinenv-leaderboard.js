@@ -12,15 +12,15 @@
   const t = (en, zh) => isZh() ? zh : en;
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 
-  const models = [...new Set(rows.filter(r => r.scope === 'All 117 tasks').map(r => r.model))];
-  const layers = [...new Set(rows.filter(r => r.scope !== 'All 117 tasks').map(r => r.scope))];
+  const models = [...new Set(rows.filter(r => r.scope === 'All 93 tasks').map(r => r.model))];
+  const layers = [...new Set(rows.filter(r => r.scope !== 'All 93 tasks').map(r => r.scope))];
   const scopeZh = {
-    'All 117 tasks': '全部 117 题',
-    'E1 System (12)': 'E1 系统层 (12)',
+    'All 93 tasks': '全部 93 题',
+    'E1 System (18)': 'E1 系统层 (18)',
     'E2 Software Stack (24)': 'E2 软件栈 (24)',
-    'E3 Execution Context (43)': 'E3 上下文 (43)',
-    'E4 Boundary (36)': 'E4 边界层 (36)',
-    'E5 State (2)': 'E5 状态层 (2)'
+    'E3 Execution Context (21)': 'E3 上下文 (21)',
+    'E4 Boundary (24)': 'E4 边界层 (24)',
+    'E5 State (6)': 'E5 状态层 (6)'
   };
   const metricNames = {
     target1: ['Target Pass@1', '目标通过率 Target@1'],
@@ -50,8 +50,8 @@
   function filteredRows() {
     return rows.filter(row => {
       if (row.accounting !== state.accounting) return false;
-      if (state.view === 'models' && row.scope !== 'All 117 tasks') return false;
-      if (state.view === 'layers' && row.scope === 'All 117 tasks') return false;
+      if (state.view === 'models' && row.scope !== 'All 93 tasks') return false;
+      if (state.view === 'layers' && row.scope === 'All 93 tasks') return false;
       if (state.view === 'layers' && state.scope !== 'all' && row.scope !== state.scope) return false;
       if (state.view === 'layers' && state.model !== 'all' && row.model !== state.model) return false;
       const hay = (row.model + ' ' + row.provider + ' ' + row.scope + ' ' + (scopeZh[row.scope] || '')).toLowerCase();
@@ -113,7 +113,7 @@
       ? t('Non-refusal executed', '非拒答有效运行')
       : t('Refusal-as-0 sensitivity', '拒答计零敏感性');
     document.getElementById('resultStatus').textContent = state.view === 'models'
-      ? t(visible.length + ' models · All 117 tasks · ' + acctLabel, visible.length + ' 个模型 · 全部 117 题 · ' + acctLabel)
+      ? t(visible.length + ' models · All 93 tasks · ' + acctLabel, visible.length + ' 个模型 · 全部 93 题 · ' + acctLabel)
       : t(visible.length + ' model × layer slices · ' + acctLabel, visible.length + ' 个模型 × 系统层级组合 · ' + acctLabel);
     document.getElementById('exportCsv').disabled = !visible.length;
 
