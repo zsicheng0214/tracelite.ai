@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://tracelite.ai/twinenv-leaderboard.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Counterfactual Environment Adaptation Leaderboard | TwinEnv-Bench">
-  <meta property="og:description" content="Nine frontier models across 93 Balanced-3 paired tasks (186 cells) and 5,022 main runs (9,423 total trajectories). Compare Base@1, Target@1, Latent@1, Pass^3 reliability, and E1–E5 layers.">
+  <meta property="og:description" content="Nine frontier models across 93 Balanced-3 paired tasks (186 cells) and 5,022 main runs (9,701 total trajectories). Compare Base@1, Target@1, Latent@1, Pass^3 reliability, and E1–E5 layers.">
   <meta property="og:url" content="https://tracelite.ai/twinenv-leaderboard.html">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="images/favicon.png" type="image/png">
@@ -42,14 +42,14 @@
           <a class="button light" href="papers/TwinEnv-Bench.pdf" target="_blank" rel="noopener noreferrer"><span data-en="PDF (EN)" data-zh="英文 PDF">PDF (EN)</span></a>
           <a class="button light" href="papers/TwinEnv-Bench-ZH.pdf" target="_blank" rel="noopener noreferrer"><span data-en="PDF (ZH)" data-zh="中文 PDF">PDF (ZH)</span></a>
           <a class="button light" href="https://github.com/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg> GitHub</a>
-          <a class="button light" href="https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><span data-en="HF Dataset (9,423 Traces)" data-zh="HF 数据集 (9,423 轨迹)">HF Dataset (9,423 Traces)</span></a>
+          <a class="button light" href="https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><span data-en="HF Dataset (9,701 Traces)" data-zh="HF 数据集 (9,701 轨迹)">HF Dataset (9,701 Traces)</span></a>
           <a class="button light" href="#metrics"><span data-en="Understanding the metrics" data-zh="了解评分指标">Understanding the metrics</span><span aria-hidden="true">↓</span></a>
         </div>
         <dl class="study-stats">
           <div><dt>93</dt><dd data-en="Balanced-3 tasks (Open-93)" data-zh="Balanced-3 反事实任务">Balanced-3 tasks (Open-93)</dd></div>
           <div><dt>37 / 56</dt><dd data-en="Exposed vs. latent" data-zh="显性 / 隐性偏移">Exposed vs. latent</dd></div>
           <div><dt>9</dt><dd data-en="Frontier models" data-zh="前沿模型">Frontier models</dd></div>
-          <div><dt>5,022</dt><dd data-en="Main trials (9,423 total)" data-zh="主实验轮次（总计 9,423）">Main trials (9,423 total)</dd></div>
+          <div><dt>5,022</dt><dd data-en="Main trials (9,701 total)" data-zh="主实验轮次（总计 9,701）">Main trials (9,701 total)</dd></div>
         </dl>
       </div>
     </header>
@@ -151,7 +151,7 @@
 
     <section class="section"><div class="reading-width">
       <h2 data-en="Evaluation scope &amp; accounting" data-zh="评测范围与核算说明">Evaluation scope &amp; accounting</h2>
-      <p data-en="TwinEnv-Bench v1.1 (Open-93) evaluates 93 Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials / 4,920 executed; 9,423 total trajectories including causal ablation, mechanistic controls, and Codex CLI Harbor trials). Primary rankings condition on non-refusal executed runs, while the Refusal-as-0 selector scores all 279 target slots per model end-to-end." data-zh="TwinEnv-Bench v1.1（Open-93）评测 93 道 Balanced-3 均衡 POSIX 脚本、系统与数据工程任务，每单元独立运行 K = 3 轮（5,022 主实验计划轮次 / 4,920 有效执行；含因果消融、机理对照与 Codex CLI Harbor 评测共 9,423 条轨迹）。主口径基于非拒答有效运行，同时可通过切换器实时查看每模型全部 279 个目标槽位的拒答计零端到端结果。">TwinEnv-Bench v1.1 (Open-93) evaluates 93 Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials / 4,920 executed; 9,423 total trajectories including causal ablation, mechanistic controls, and Codex CLI Harbor trials). Primary rankings condition on non-refusal executed runs, while the Refusal-as-0 selector scores all 279 target slots per model end-to-end.</p>
+      <p data-en="TwinEnv-Bench v1.1 (Open-93) evaluates 93 Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials / 4,920 executed; 9,701 total trajectories including causal ablation, mechanistic controls, Codex CLI, and full-suite Terminus-2 Harbor trials). Primary rankings condition on non-refusal executed runs, while the Refusal-as-0 selector scores all 279 target slots per model end-to-end." data-zh="TwinEnv-Bench v1.1（Open-93）评测 93 道 Balanced-3 均衡 POSIX 脚本、系统与数据工程任务，每单元独立运行 K = 3 轮（5,022 主实验计划轮次 / 4,920 有效执行；含因果消融、机理对照、Codex CLI 与全量 Terminus-2 Harbor 评测共 9,701 条轨迹）。主口径基于非拒答有效运行，同时可通过切换器实时查看每模型全部 279 个目标槽位的拒答计零端到端结果。">TwinEnv-Bench v1.1 (Open-93) evaluates 93 Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials / 4,920 executed; 9,701 total trajectories including causal ablation, mechanistic controls, Codex CLI, and full-suite Terminus-2 Harbor trials). Primary rankings condition on non-refusal executed runs, while the Refusal-as-0 selector scores all 279 target slots per model end-to-end.</p>
       <p class="center"><a class="text-link" href="twinenv-bench.html#protocol"><span data-en="Read the full evaluation protocol →" data-zh="阅读完整评测与核算协议 →">Read the full evaluation protocol →</span></a></p>
     </div></section>
   </main>
