@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-COLUMNS = ('target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'probe_pct', 'cmds', 'tokens_k', 'cost')
+COLUMNS = ('target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'ref1_pct', 'probe_pct', 'cmds', 'tokens_k', 'cost')
 
 
 def fmt(key, val):

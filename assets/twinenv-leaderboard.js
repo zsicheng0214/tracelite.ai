@@ -1,7 +1,7 @@
 /* Interactive TwinEnv-Bench leaderboard; progressive enhancement over embedded static HTML. */
 (() => {
   const rows = JSON.parse(document.getElementById('leaderboardData').textContent);
-  const columns = ['target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'probe_pct', 'cmds', 'tokens_k', 'cost'];
+  const columns = ['target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'ref1_pct', 'probe_pct', 'cmds', 'tokens_k', 'cost'];
   const tbody = document.querySelector('#lbTable tbody');
   const accountingSelect = document.getElementById('lbAccounting');
   const scopeSelect = document.getElementById('lbScope');
@@ -37,8 +37,8 @@
 
   function localize() {
     accountingSelect.replaceChildren(
-      new Option(t('End-to-End Primary (refusals = 0)', '端到端主口径（拒答计 0）'), 'refusal_zero'),
-      new Option(t('Execution-Conditional (non-refusal)', '执行态对照（非拒答）'), 'non_refusal')
+      new Option(t('End-to-End Primary (5,022/5,022 valid)', '端到端主口径（5,022/5,022 有效）'), 'refusal_zero'),
+      new Option(t('Execution-Conditional (identical, 0% final ref.)', '执行态对照（完全一致，0% 最终拒答）'), 'non_refusal')
     );
     accountingSelect.value = state.accounting;
     fillOptions(scopeSelect, layers.map(s => [s, isZh() ? (scopeZh[s] || s) : s]), t('All OS layers', '全部系统层级'), state.scope);
@@ -106,12 +106,12 @@
     }).join('');
 
     if (!visible.length) {
-      tbody.innerHTML = '<tr><td colspan="14" class="empty-cell">' + t('No matching results. Reset filters to see all results.', '没有匹配结果，重置筛选可查看全部结果。') + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="15" class="empty-cell">' + t('No matching results. Reset filters to see all results.', '没有匹配结果，重置筛选可查看全部结果。') + '</td></tr>';
     }
 
     const acctLabel = state.accounting === 'refusal_zero'
-      ? t('End-to-End Primary (refusals = 0)', '端到端主口径（拒答计 0）')
-      : t('Execution-Conditional (non-refusal)', '执行态对照（非拒答）');
+      ? t('End-to-End Primary (5,022/5,022 valid)', '端到端主口径（5,022/5,022 有效）')
+      : t('Execution-Conditional (0% final ref.)', '执行态对照（0% 最终拒答）');
     document.getElementById('resultStatus').textContent = state.view === 'models'
       ? t(visible.length + ' models · All 93 tasks · ' + acctLabel, visible.length + ' 个模型 · 全部 93 题 · ' + acctLabel)
       : t(visible.length + ' model × layer slices · ' + acctLabel, visible.length + ' 个模型 × 系统层级组合 · ' + acctLabel);
