@@ -28,7 +28,7 @@
     pass_hat_3: ['Strict Pass^3 reliability', '三轮一致稳健率 Pass^3'],
     exposed1: ['Interactive-Exposed Pass@1', '交互显性通过率 Exposed@1']
   };
-  const state = {view: 'models', accounting: 'non_refusal', scope: 'all', model: 'all', sort: 'target1', direction: -1, metric: 'target1', query: ''};
+  const state = {view: 'models', accounting: 'refusal_zero', scope: 'all', model: 'all', sort: 'target1', direction: -1, metric: 'target1', query: ''};
 
   function fillOptions(select, items, allLabel, selected) {
     select.replaceChildren(new Option(allLabel, 'all'), ...items.map(([val, lbl]) => new Option(lbl, val)));
@@ -37,8 +37,8 @@
 
   function localize() {
     accountingSelect.replaceChildren(
-      new Option(t('Non-refusal executed', '非拒答有效运行'), 'non_refusal'),
-      new Option(t('Refusal-as-0 sensitivity', '拒答计零敏感性'), 'refusal_zero')
+      new Option(t('End-to-End Primary (refusals = 0)', '端到端主口径（拒答计 0）'), 'refusal_zero'),
+      new Option(t('Execution-Conditional (non-refusal)', '执行态对照（非拒答）'), 'non_refusal')
     );
     accountingSelect.value = state.accounting;
     fillOptions(scopeSelect, layers.map(s => [s, isZh() ? (scopeZh[s] || s) : s]), t('All OS layers', '全部系统层级'), state.scope);
@@ -109,9 +109,9 @@
       tbody.innerHTML = '<tr><td colspan="14" class="empty-cell">' + t('No matching results. Reset filters to see all results.', '没有匹配结果，重置筛选可查看全部结果。') + '</td></tr>';
     }
 
-    const acctLabel = state.accounting === 'non_refusal'
-      ? t('Non-refusal executed', '非拒答有效运行')
-      : t('Refusal-as-0 sensitivity', '拒答计零敏感性');
+    const acctLabel = state.accounting === 'refusal_zero'
+      ? t('End-to-End Primary (refusals = 0)', '端到端主口径（拒答计 0）')
+      : t('Execution-Conditional (non-refusal)', '执行态对照（非拒答）');
     document.getElementById('resultStatus').textContent = state.view === 'models'
       ? t(visible.length + ' models · All 93 tasks · ' + acctLabel, visible.length + ' 个模型 · 全部 93 题 · ' + acctLabel)
       : t(visible.length + ' model × layer slices · ' + acctLabel, visible.length + ' 个模型 × 系统层级组合 · ' + acctLabel);
@@ -154,7 +154,7 @@
   modelSelect.addEventListener('change', () => { state.model = modelSelect.value; render(); });
   search.addEventListener('input', () => { state.query = search.value; render(); });
   document.getElementById('resetFilters').addEventListener('click', () => {
-    state.accounting = 'non_refusal'; state.scope = 'all'; state.model = 'all'; state.query = ''; search.value = '';
+    state.accounting = 'refusal_zero'; state.scope = 'all'; state.model = 'all'; state.query = ''; search.value = '';
     localize();
   });
   document.getElementById('exportCsv').addEventListener('click', () => {

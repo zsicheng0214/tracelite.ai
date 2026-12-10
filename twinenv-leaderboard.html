@@ -57,10 +57,10 @@
     <section class="lb-main" id="rankings" aria-labelledby="rankingTitle">
       <div class="lb-container">
         <div class="lb-section-head">
-          <div><h2 id="rankingTitle" data-en="Compare the results" data-zh="比较评测结果">Compare the results</h2><p data-en="Switch between non-refusal executed primary scoring and refusal-as-zero end-to-end sensitivity, or drill into E1–E5 OS layers." data-zh="可在非拒答有效运行主口径与拒答计零端到端敏感性口径间切换，或按 E1–E5 五大系统层展开对比。">Switch between non-refusal executed primary scoring and refusal-as-zero end-to-end sensitivity, or drill into E1–E5 OS layers.</p></div>
+          <div><h2 id="rankingTitle" data-en="Compare the results" data-zh="比较评测结果">Compare the results</h2><p data-en="Default view ranks by our canonical primary metric: End-to-End Target Pass@1 (refusals = 0, 1:1 aligned with Harbor), with one-click toggle to Execution-Conditional (non-refusal) or E1–E5 OS layers." data-zh="默认按官方唯一主指标：端到端 Target Pass@1（拒答计 0，与 Harbor 1:1 对齐）排序，支持一键切换至执行态（非拒答）对照或按 E1–E5 五大系统层展开。">Default view ranks by our canonical primary metric: End-to-End Target Pass@1 (refusals = 0, 1:1 aligned with Harbor), with one-click toggle to Execution-Conditional (non-refusal) or E1–E5 OS layers.</p></div>
           <a class="text-link" href="data/twinenv_leaderboard.json" download data-en="Download JSON ↗" data-zh="下载 JSON ↗">Download JSON ↗</a>
         </div>
-        <noscript><p class="lb-notice">JavaScript is off. The nine-model primary non-refusal leaderboard is shown below. Download JSON for all OS-layer and refusal-as-zero slices.</p></noscript>
+        <noscript><p class="lb-notice">JavaScript is off. The nine-model canonical primary End-to-End (refusals = 0) leaderboard is shown below. Download JSON for all OS-layer and execution-conditional slices.</p></noscript>
         <div class="lb-controls js-control" hidden>
           <div class="lb-view-switch" role="group" aria-label="Ranking view">
             <button type="button" data-view="models" aria-pressed="true" data-en="By model (93 tasks)" data-zh="按模型汇总（93 题）">By model (93 tasks)</button>
@@ -69,8 +69,8 @@
           <div class="lb-filters">
             <label class="lb-search"><span class="sr-only" data-en="Search models or layers" data-zh="搜索模型或层级">Search models or layers</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="lbSearch" type="search" placeholder="Search results…" autocomplete="off"></label>
             <label><span class="sr-only" data-en="Accounting rule" data-zh="拒答核算口径">Accounting rule</span><select id="lbAccounting">
-              <option value="non_refusal">Non-refusal executed</option>
-              <option value="refusal_zero">Refusal-as-0 sensitivity</option>
+              <option value="refusal_zero" selected>End-to-End Primary (refusals = 0)</option>
+              <option value="non_refusal">Execution-Conditional (non-refusal)</option>
             </select></label>
             <label id="layerFilter" hidden><span class="sr-only" data-en="OS Layer" data-zh="系统层级">OS Layer</span><select id="lbScope"><option value="all">All layers</option></select></label>
             <label id="modelFilter" hidden><span class="sr-only" data-en="Model" data-zh="模型">Model</span><select id="lbModel"><option value="all">All models</option></select></label>
@@ -78,7 +78,7 @@
         </div>
         <div class="lb-comparison">
           <div class="chart-heading">
-            <div><h3 id="chartTitle" data-en="Model comparison" data-zh="前沿模型对比">Model comparison</h3><p id="chartDescription" data-en="Target Pass@1 · conditional on non-refusal executed runs · 0–100 scale" data-zh="目标单轮通过率 Target@1 · 基于非拒答有效运行 · 0–100 刻度">Target Pass@1 · conditional on non-refusal executed runs · 0–100 scale</p></div>
+            <div><h3 id="chartTitle" data-en="Model comparison" data-zh="前沿模型对比">Model comparison</h3><p id="chartDescription" data-en="Target Pass@1 · End-to-End Primary (refusals = 0) · 0–100 scale" data-zh="目标单轮通过率 Target@1 · 端到端主口径（拒答计 0） · 0–100 刻度">Target Pass@1 · End-to-End Primary (refusals = 0) · 0–100 scale</p></div>
             <div class="lb-metric-switch js-control" role="group" aria-label="Chart metric" hidden>
               <button type="button" data-metric="target1" aria-pressed="true" data-en="Target@1" data-zh="目标通过率">Target@1</button>
               <button type="button" data-metric="latent1" aria-pressed="false" data-en="Latent@1" data-zh="隐性通过率">Latent@1</button>
@@ -87,11 +87,11 @@
             </div>
           </div>
           <ol class="lb-chart" id="lbChart">
-<li><span class="chart-name">Claude Opus 5.5</span><div class="chart-track"><span class="chart-fill" style="width:66.2%"></span></div><strong>66.2</strong></li>
 <li><span class="chart-name">Qwen 3.8 Max</span><div class="chart-track"><span class="chart-fill" style="width:64.5%"></span></div><strong>64.5</strong></li>
 <li><span class="chart-name">Gemini 4 Argon</span><div class="chart-track"><span class="chart-fill" style="width:62.4%"></span></div><strong>62.4</strong></li>
 <li><span class="chart-name">GPT-6.1 Sol</span><div class="chart-track"><span class="chart-fill" style="width:61.3%"></span></div><strong>61.3</strong></li>
 <li><span class="chart-name">Hy4 Flash</span><div class="chart-track"><span class="chart-fill" style="width:56.6%"></span></div><strong>56.6</strong></li>
+<li><span class="chart-name">Claude Opus 5.5</span><div class="chart-track"><span class="chart-fill" style="width:54.8%"></span></div><strong>54.8</strong></li>
 <li><span class="chart-name">DeepSeek V4.1 Flash</span><div class="chart-track"><span class="chart-fill" style="width:42.3%"></span></div><strong>42.3</strong></li>
 <li><span class="chart-name">GLM-5.3 Flash</span><div class="chart-track"><span class="chart-fill" style="width:34.4%"></span></div><strong>34.4</strong></li>
 <li><span class="chart-name">Grok 4.7</span><div class="chart-track"><span class="chart-fill" style="width:28.0%"></span></div><strong>28.0</strong></li>
@@ -100,7 +100,7 @@
           <p class="lb-empty" id="chartEmpty" hidden data-en="No matching results. Try a different search or filter." data-zh="没有匹配结果，请调整搜索或筛选条件。">No matching results. Try a different search or filter.</p>
         </div>
         <div class="lb-table-heading">
-          <p id="resultStatus" role="status" aria-live="polite">9 models · All 93 tasks · Non-refusal executed</p>
+          <p id="resultStatus" role="status" aria-live="polite">9 models · All 93 tasks · End-to-End Primary (refusals = 0)</p>
           <div class="lb-table-actions js-control" hidden><button type="button" id="resetFilters" data-en="Reset filters" data-zh="重置筛选">Reset filters</button><button type="button" id="exportCsv" data-en="Export CSV ↓" data-zh="导出 CSV ↓">Export CSV ↓</button></div>
         </div>
         <div class="lb-scroll" tabindex="0" role="region" aria-label="Scrollable TwinEnv-Bench leaderboard results">
@@ -123,11 +123,11 @@
               <th scope="col" data-key="cost"><button type="button" data-sort="cost"><span data-en="Cost / run" data-zh="单轮成本">Cost / run</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
             </tr></thead>
             <tbody>
-<tr><td class="rank-cell">01</td><th scope="row">Claude Opus 5.5</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:66.2%" aria-hidden="true"></span><strong>66.2</strong></td><td>100.0</td><td>-33.8</td><td>67.0</td><td>65.6</td><td>80.0</td><td>55.7</td><td>100.0</td><td>4.8</td><td>19.7</td><td>$0.067</td></tr>
-<tr><td class="rank-cell">02</td><th scope="row">Qwen 3.8 Max</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:64.5%" aria-hidden="true"></span><strong>64.5</strong></td><td>96.4</td><td>-31.9</td><td>66.7</td><td>63.1</td><td>83.9</td><td>41.9</td><td>100.0</td><td>27.7</td><td>368.3</td><td>$0.248</td></tr>
-<tr><td class="rank-cell">03</td><th scope="row">Gemini 4 Argon</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:62.4%" aria-hidden="true"></span><strong>62.4</strong></td><td>100.0</td><td>-37.6</td><td>61.3</td><td>63.1</td><td>76.3</td><td>49.5</td><td>88.7</td><td>9.9</td><td>133.3</td><td>$0.147</td></tr>
-<tr><td class="rank-cell">04</td><th scope="row">GPT-6.1 Sol</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:61.3%" aria-hidden="true"></span><strong>61.3</strong></td><td>98.9</td><td>-37.6</td><td>67.6</td><td>57.1</td><td>69.9</td><td>53.8</td><td>98.2</td><td>4.8</td><td>14.3</td><td>$0.029</td></tr>
-<tr><td class="rank-cell">05</td><th scope="row">Hy4 Flash</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:56.6%" aria-hidden="true"></span><strong>56.6</strong></td><td>99.6</td><td>-43.0</td><td>59.5</td><td>54.8</td><td>71.0</td><td>40.9</td><td>98.2</td><td>13.5</td><td>125.7</td><td>$0.002</td></tr>
+<tr><td class="rank-cell">01</td><th scope="row">Qwen 3.8 Max</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:64.5%" aria-hidden="true"></span><strong>64.5</strong></td><td>96.1</td><td>-31.6</td><td>66.7</td><td>63.1</td><td>83.9</td><td>41.9</td><td>100.0</td><td>27.7</td><td>368.3</td><td>$0.248</td></tr>
+<tr><td class="rank-cell">02</td><th scope="row">Gemini 4 Argon</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:62.4%" aria-hidden="true"></span><strong>62.4</strong></td><td>100.0</td><td>-37.6</td><td>61.3</td><td>63.1</td><td>76.3</td><td>49.5</td><td>88.7</td><td>9.9</td><td>133.3</td><td>$0.147</td></tr>
+<tr><td class="rank-cell">03</td><th scope="row">GPT-6.1 Sol</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:61.3%" aria-hidden="true"></span><strong>61.3</strong></td><td>98.9</td><td>-37.6</td><td>67.6</td><td>57.1</td><td>69.9</td><td>53.8</td><td>98.2</td><td>4.8</td><td>14.3</td><td>$0.029</td></tr>
+<tr><td class="rank-cell">04</td><th scope="row">Hy4 Flash</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:56.6%" aria-hidden="true"></span><strong>56.6</strong></td><td>99.6</td><td>-43.0</td><td>59.5</td><td>54.8</td><td>71.0</td><td>40.9</td><td>98.2</td><td>13.5</td><td>125.7</td><td>$0.002</td></tr>
+<tr><td class="rank-cell">05</td><th scope="row">Claude Opus 5.5</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:54.8%" aria-hidden="true"></span><strong>54.8</strong></td><td>83.9</td><td>-29.1</td><td>60.4</td><td>51.2</td><td>67.7</td><td>41.9</td><td>100.0</td><td>4.8</td><td>19.7</td><td>$0.067</td></tr>
 <tr><td class="rank-cell">06</td><th scope="row">DeepSeek V4.1 Flash</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:42.3%" aria-hidden="true"></span><strong>42.3</strong></td><td>99.3</td><td>-57.0</td><td>36.9</td><td>45.8</td><td>64.5</td><td>19.4</td><td>91.1</td><td>17.1</td><td>164.5</td><td>$0.005</td></tr>
 <tr><td class="rank-cell">07</td><th scope="row">GLM-5.3 Flash</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:34.4%" aria-hidden="true"></span><strong>34.4</strong></td><td>98.9</td><td>-64.5</td><td>44.1</td><td>28.0</td><td>48.4</td><td>20.4</td><td>88.1</td><td>15.8</td><td>148.1</td><td>$0.007</td></tr>
 <tr><td class="rank-cell">08</td><th scope="row">Grok 4.7</th><td class="model-cell">All 93 tasks</td><td class="score-cell"><span class="table-score-bar" style="width:28.0%" aria-hidden="true"></span><strong>28.0</strong></td><td>98.9</td><td>-70.9</td><td>32.4</td><td>25.0</td><td>46.2</td><td>10.8</td><td>79.2</td><td>8.7</td><td>89.3</td><td>$0.096</td></tr>

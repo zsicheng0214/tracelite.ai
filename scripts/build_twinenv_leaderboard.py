@@ -34,7 +34,7 @@ def build():
                 raise ValueError(f'Invalid {k}: {r}')
 
     primary = sorted(
-        (r for r in rows if r['scope'] == 'All 93 tasks' and r['accounting'] == 'non_refusal'),
+        (r for r in rows if r['scope'] == 'All 93 tasks' and r['accounting'] == 'refusal_zero'),
         key=lambda r: -r['target1'],
     )
     table, chart = [], []
