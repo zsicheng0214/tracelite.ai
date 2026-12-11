@@ -5,14 +5,14 @@
     "date": "2026-12-10",
     "dateKind": "release",
     "title": {
-      "en": "TwinEnv-Bench v2.0 (Open-93 Verified)",
-      "zh": "TwinEnv-Bench v2.0 (Open-93 Verified)"
+      "en": "TwinEnv-Bench v1.0 (Open-93 Verified)",
+      "zh": "TwinEnv-Bench v1.0 (Open-93 Verified)"
     },
     "summary": {
-      "en": "Counterfactual evaluation of reactive and proactive environment adaptation in software agents across 93 Verified Explicit-Contract Balanced-3 paired tasks (186 cells, 31 mechanisms × 3), five OS layers, nine frontier models, and 10,799 sanitized trajectories.",
-      "zh": "面向软件与终端智能体的反事实双生环境适应评测基准 v2.0（Open-93 Verified），覆盖五层系统分类学 93 道显式契约 Balanced-3 配对任务（31 种机制 × 3 题）、9 个前沿模型与 10,799 条脱敏执行轨迹。"
+      "en": "Counterfactual evaluation of reactive and proactive environment adaptation in software agents across 93 Verified Explicit-Contract Balanced-3 paired tasks (31 mechanisms × 3 tasks), five OS layers, nine frontier models (99.0% Base → 48.3% Target@1, 33.6% Pass^3), and 10,799 sanitized trial logs (10,773 executed trajectories).",
+      "zh": "面向软件与终端智能体的反事实双生环境适应评测基准 v1.0（Open-93 Verified），覆盖五层系统分类学 93 道显式契约 Balanced-3 配对任务（31 种机制 × 3 题）、9 个前沿模型（Base 99.0% → Target@1 48.3%、Pass^3 33.6%）与 10,799 次脱敏试验日志（10,773 条执行轨迹）。"
     },
-    "venue": "Technical Report · TwinEnv-Bench v2.0",
+    "venue": "Technical Report · TwinEnv-Bench v1.0",
     "links": [
       {
         "href": "twinenv-bench.html",
