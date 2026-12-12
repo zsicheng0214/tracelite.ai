@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 TYPES = {
     "report": ("Technical report", "技术报告"),
+    "release": ("Open-source release", "开源发布"),
     "paper": ("Paper", "论文"),
     "media": ("Media", "媒体动态"),
 }

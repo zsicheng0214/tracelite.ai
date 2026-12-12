@@ -1,5 +1,57 @@
 [
   {
+    "id": "env-arena-and-reliability-stack",
+    "type": "release",
+    "date": "2026-12-12",
+    "dateKind": "release",
+    "title": {
+      "en": "Env-Arena Season 1 & Open-Source Agent Reliability Stack",
+      "zh": "Env-Arena 第一赛季与开源智能体可靠性工具栈"
+    },
+    "summary": {
+      "en": "Released four zero-dependency open-source repositories (v0.1.0) extending TwinEnv-Bench across 15 orthogonal domains (500 paired tasks = 300 Public + 200 private Held-Out, 13 languages, TwinEnvGym): Env-Arena (GitHub & HF Public-300 dataset with 600 traces + 40 DPO pairs), env-preflight (CLI + MCP Server + Skill lifting Target Pass@1 by +48.0 pp across 15/15 domains), env-shift (16-operator OS-shift compiler & [PPFP] Docker chaos gate), and tracelite-forensics (probing attribution & DPO exporter).",
+      "zh": "正式发布 4 个零三方依赖开源仓库（v0.1.0），将反事实双生环境体系扩展至 15 个正交领域（500 对任务 = 300 公开 + 200 私有留出、13 种语言、标准 TwinEnvGym 接口）：Env-Arena（GitHub 及 HF Public-300 数据集，含 600 条轨迹与 40 对 DPO 偏好对）、env-preflight（CLI + MCP Server + Skill，全 15 域 Target Pass@1 平均提升 +48.0 pp）、env-shift（16 算子 OS 偏移编译器与 [PPFP] Docker 门控）及 tracelite-forensics（轨迹探测归因与 DPO 导出 SDK）。"
+    },
+    "venue": "Open-Source Ecosystem · v0.1.0",
+    "links": [
+      {
+        "href": "https://github.com/TraceLite-AI/env-preflight",
+        "label": {
+          "en": "env-preflight (+48 pp MCP)",
+          "zh": "env-preflight (+48 pp MCP)"
+        }
+      },
+      {
+        "href": "https://github.com/TraceLite-AI/Env-Arena",
+        "label": {
+          "en": "Env-Arena & TwinEnvGym",
+          "zh": "Env-Arena 与 TwinEnvGym"
+        }
+      },
+      {
+        "href": "https://huggingface.co/datasets/TraceLite-AI/Env-Arena",
+        "label": {
+          "en": "HF Public-300 Dataset",
+          "zh": "HF Public-300 数据集"
+        }
+      },
+      {
+        "href": "https://github.com/TraceLite-AI/env-shift",
+        "label": {
+          "en": "env-shift Compiler",
+          "zh": "env-shift 编译器"
+        }
+      },
+      {
+        "href": "https://github.com/TraceLite-AI/tracelite-forensics",
+        "label": {
+          "en": "tracelite-forensics SDK",
+          "zh": "tracelite-forensics SDK"
+        }
+      }
+    ]
+  },
+  {
     "id": "twinenv-bench",
     "type": "report",
     "date": "2026-12-10",
