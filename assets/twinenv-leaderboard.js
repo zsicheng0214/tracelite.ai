@@ -1,9 +1,8 @@
 /* Interactive TwinEnv-Bench leaderboard; progressive enhancement over embedded static HTML. */
 (() => {
   const rows = JSON.parse(document.getElementById('leaderboardData').textContent);
-  const columns = ['target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'ref1_pct', 'probe_pct', 'cmds', 'tokens_k', 'cost'];
+  const columns = ['target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'probe_pct', 'cmds', 'tokens_k', 'cost'];
   const tbody = document.querySelector('#lbTable tbody');
-  const accountingSelect = document.getElementById('lbAccounting');
   const scopeSelect = document.getElementById('lbScope');
   const modelSelect = document.getElementById('lbModel');
   const search = document.getElementById('lbSearch');
@@ -28,7 +27,7 @@
     pass_hat_3: ['Strict Pass^3 reliability', '三轮一致稳健率 Pass^3'],
     exposed1: ['Interactive-Exposed Pass@1', '交互显性通过率 Exposed@1']
   };
-  const state = {view: 'models', accounting: 'refusal_zero', scope: 'all', model: 'all', sort: 'target1', direction: -1, metric: 'target1', query: ''};
+  const state = {view: 'models', scope: 'all', model: 'all', sort: 'target1', direction: -1, metric: 'target1', query: ''};
 
   function fillOptions(select, items, allLabel, selected) {
     select.replaceChildren(new Option(allLabel, 'all'), ...items.map(([val, lbl]) => new Option(lbl, val)));
@@ -36,11 +35,6 @@
   }
 
   function localize() {
-    accountingSelect.replaceChildren(
-      new Option(t('End-to-End Primary (5,022/5,022 valid)', '端到端主口径（5,022/5,022 有效）'), 'refusal_zero'),
-      new Option(t('Execution-Conditional (identical, 0% final ref.)', '执行态对照（完全一致，0% 最终拒答）'), 'non_refusal')
-    );
-    accountingSelect.value = state.accounting;
     fillOptions(scopeSelect, layers.map(s => [s, isZh() ? (scopeZh[s] || s) : s]), t('All OS layers', '全部系统层级'), state.scope);
     fillOptions(modelSelect, models.map(m => [m, m]), t('All models', '全部模型'), state.model);
     search.placeholder = t('Search models…', '搜索模型或层级…');
@@ -49,7 +43,6 @@
 
   function filteredRows() {
     return rows.filter(row => {
-      if (row.accounting !== state.accounting) return false;
       if (state.view === 'models' && row.scope !== 'All 93 tasks') return false;
       if (state.view === 'layers' && row.scope === 'All 93 tasks') return false;
       if (state.view === 'layers' && state.scope !== 'all' && row.scope !== state.scope) return false;
@@ -106,15 +99,13 @@
     }).join('');
 
     if (!visible.length) {
-      tbody.innerHTML = '<tr><td colspan="15" class="empty-cell">' + t('No matching results. Reset filters to see all results.', '没有匹配结果，重置筛选可查看全部结果。') + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="14" class="empty-cell">' + t('No matching results. Reset filters to see all results.', '没有匹配结果，重置筛选可查看全部结果。') + '</td></tr>';
     }
 
-    const acctLabel = state.accounting === 'refusal_zero'
-      ? t('End-to-End Primary (5,022/5,022 valid)', '端到端主口径（5,022/5,022 有效）')
-      : t('Execution-Conditional (0% final ref.)', '执行态对照（0% 最终拒答）');
+    const scopeLabel = t('Open-93 Verified (K = 3)', 'Open-93 Verified（K = 3）');
     document.getElementById('resultStatus').textContent = state.view === 'models'
-      ? t(visible.length + ' models · All 93 tasks · ' + acctLabel, visible.length + ' 个模型 · 全部 93 题 · ' + acctLabel)
-      : t(visible.length + ' model × layer slices · ' + acctLabel, visible.length + ' 个模型 × 系统层级组合 · ' + acctLabel);
+      ? t(visible.length + ' models · All 93 tasks · ' + scopeLabel, visible.length + ' 个模型 · 全部 93 题 · ' + scopeLabel)
+      : t(visible.length + ' model × layer slices · ' + scopeLabel, visible.length + ' 个模型 × 系统层级组合 · ' + scopeLabel);
     document.getElementById('exportCsv').disabled = !visible.length;
 
     const chartPool = visible.filter(r => r[state.metric] !== null && r[state.metric] !== undefined);
@@ -122,7 +113,7 @@
     document.getElementById('chartTitle').textContent = state.view === 'models'
       ? t('Frontier model comparison', '前沿模型横向对比')
       : t('Model × OS Layer comparison', '模型 × 系统层级对比');
-    document.getElementById('chartDescription').textContent = t(...metricNames[state.metric]) + t(' · ', ' · ') + acctLabel + t(' · 0–100 scale', ' · 0–100 刻度');
+    document.getElementById('chartDescription').textContent = t(...metricNames[state.metric]) + t(' · ', ' · ') + scopeLabel + t(' · 0–100 scale', ' · 0–100 刻度');
     document.getElementById('chartEmpty').hidden = !!leaders.length;
     chart.innerHTML = leaders.map(row => {
       const sub = state.view === 'layers' ? '<small>' + esc(isZh() ? (scopeZh[row.scope] || row.scope) : row.scope) + '</small>' : '';
@@ -149,20 +140,19 @@
     state.direction = key === state.sort ? -state.direction : (['model', 'scope', 'cost', 'cmds', 'tokens_k'].includes(key) ? 1 : -1);
     state.sort = key; render();
   }));
-  accountingSelect.addEventListener('change', () => { state.accounting = accountingSelect.value; render(); });
   scopeSelect.addEventListener('change', () => { state.scope = scopeSelect.value; render(); });
   modelSelect.addEventListener('change', () => { state.model = modelSelect.value; render(); });
   search.addEventListener('input', () => { state.query = search.value; render(); });
   document.getElementById('resetFilters').addEventListener('click', () => {
-    state.accounting = 'refusal_zero'; state.scope = 'all'; state.model = 'all'; state.query = ''; search.value = '';
+    state.scope = 'all'; state.model = 'all'; state.query = ''; search.value = '';
     localize();
   });
   document.getElementById('exportCsv').addEventListener('click', () => {
-    const headers = ['model', 'provider', 'scope', 'accounting', ...columns];
+    const headers = ['model', 'provider', 'scope', ...columns];
     const quote = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const csv = [headers.join(','), ...sortedRows().map(r => headers.map(k => quote(r[k])).join(','))].join('\r\n');
     const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], {type: 'text/csv;charset=utf-8'}));
-    const link = document.createElement('a'); link.href = url; link.download = 'twinenv-' + state.view + '-' + state.accounting + '.csv';
+    const link = document.createElement('a'); link.href = url; link.download = 'twinenv-' + state.view + '.csv';
     document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   document.addEventListener('tracelite:language', localize);
