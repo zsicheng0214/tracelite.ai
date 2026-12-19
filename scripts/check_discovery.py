@@ -3,7 +3,7 @@
 
 Run from any directory: python3 scripts/check_discovery.py [--root SITE_DIR]
 This checks saved HTML/XML, not HTTP redirects, WAF rules, or search indexing.
-Paper authority: https://arxiv.org/abs/2610.32285v1 (23 October 2026).
+Paper records: arXiv:2610.32285v1 (23 October 2026) and arXiv:2612.28863v1 (17 December 2026).
 """
 import argparse
 from collections import Counter
@@ -26,6 +26,12 @@ TWINENV_TITLE = ('TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual 
                  'Evaluation of Reactive and Proactive Environment Adaptation in Software Agents')
 TWINENV_CODE = 'https://github.com/TraceLite-AI/TwinEnv-Bench'
 TWINENV_SPACE = 'https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench'
+TWINENV_ARXIV = 'https://arxiv.org/abs/2612.28863'
+TWINENV_PDF = 'https://arxiv.org/pdf/2612.28863'
+# Author order on the title page of the v1 PDF and in the benchmark's BibTeX.
+TWINENV_AUTHORS = ['Hengjie Zhu', 'Yongxin Wang', 'Dayan Wu', 'Sijia Yao',
+                   'Siyuan Liu', 'Peng Fu', 'Zheng Lin', 'Weiping Wang',
+                   'Ruqian Shi', 'Sicheng Zhou', 'Zhiyong Cao']
 AUTHORS = ['Zhiyong Cao', 'Hengjie Zhu', 'Yongxin Wang', 'Xuchen Li',
            'Jintao Li', 'Shuxia Liu', 'Dunqiang Liu', 'Bo Wang', 'Kairan Zhang',
            'Cong Lin', 'JiangDi Yu', 'Siyuan Liu', 'Sijia Yao', 'Yi-Liang Wei',
@@ -232,10 +238,14 @@ def run(root):
     twinenv = pages.get('/twinenv-bench.html')
     if twinenv:
         name = 'twinenv-bench.html'
-        for key, value in [('citation_title', TWINENV_TITLE), ('citation_publication_date', '2026/12/10')]:
+        for key, value in [('citation_title', TWINENV_TITLE), ('citation_publication_date', '2026/12/17'),
+                           ('citation_arxiv_id', '2612.28863'), ('citation_doi', '10.48550/arXiv.2612.28863')]:
             check.require(twinenv.meta(key) == [value], name, key + ' must equal ' + value)
-        check.require(twinenv.meta('citation_author') == ['TraceLite AI'], name,
-                      'citation_author must equal TraceLite AI')
+        check.require(twinenv.meta('citation_author') == TWINENV_AUTHORS, name,
+                      'citation_author must match the TwinEnv-Bench PDF byline')
+        visible = [normalized(n.text(exclude=('sup',))) for n in twinenv.nodes
+                   if 'author-name' in (n.attrs.get('class') or '').split()]
+        check.require(visible == TWINENV_AUTHORS, name, 'author list does not match the PDF')
         te_titles = twinenv.tags('title')
         check.require(len(te_titles) == 1 and TWINENV_TITLE in normalized(te_titles[0].text()),
                       name, 'document title must include the complete TwinEnv-Bench paper title')
@@ -248,13 +258,26 @@ def run(root):
             check.require(section in te_ids and len(normalized(te_ids[section].text(exclude=('script', 'style')))) >= 30,
                           name, 'missing substantive raw HTML section #' + section)
         te_links = twinenv.links(ORIGIN + '/twinenv-bench.html')
-        for url in [ORIGIN + '/papers/TwinEnv-Bench.pdf', ORIGIN + '/papers/TwinEnv-Bench-ZH.pdf',
+        for url in [TWINENV_ARXIV, TWINENV_PDF,
                     ORIGIN + '/twinenv-leaderboard.html', TWINENV_CODE, TWINENV_SPACE]:
             check.require(url in te_links, name, 'missing raw HTML resource link: ' + url)
-        for pdf_rel in ('papers/TwinEnv-Bench.pdf', 'papers/TwinEnv-Bench-ZH.pdf'):
-            pdf_file = root / pdf_rel
-            check.require(pdf_file.is_file() and pdf_file.read_bytes()[:5].startswith(b'%PDF-'),
-                          pdf_rel, 'missing or invalid PDF release file')
+        citation = te_ids.get('citation')
+        bib = normalized(citation.text()) if citation else ''
+        for field, expected in [('eprint', '2612.28863'), ('archivePrefix', 'arXiv'),
+                                ('url', TWINENV_ARXIV), ('author', ' and '.join(TWINENV_AUTHORS))]:
+            check.require(field + ' = {' + expected + '}' in bib, name, 'incorrect BibTeX ' + field)
+        for path in ['/', '/papers.html', '/research.html', '/timeline.html', '/twinenv-leaderboard.html']:
+            if path in pages:
+                check.require(TWINENV_ARXIV in pages[path].links(ORIGIN + path), path,
+                              'missing TwinEnv-Bench arXiv link')
+        for path, page in pages.items():
+            check.require(not any('/papers/TwinEnv-Bench' in url for url in page.links(ORIGIN + path)),
+                          path, 'link to the TwinEnv-Bench paper on arXiv')
+        legacy = root / 'papers/TwinEnv-Bench.pdf'
+        check.require(legacy.is_file() and legacy.read_bytes().startswith(b'%PDF-'),
+                      str(legacy), 'keep the legacy English download working')
+        check.require(not (root / 'papers/TwinEnv-Bench-ZH.pdf').exists(), name,
+                      'retired Chinese PDF is still present')
 
     report = pages.get('/trial-by-trace.html')
     if report:
