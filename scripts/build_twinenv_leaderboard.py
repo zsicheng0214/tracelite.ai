@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-COLUMNS = ('target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'ref1_pct', 'probe_pct', 'cmds', 'tokens_k', 'cost')
+COLUMNS = ('target1', 'base1', 'shift_drop', 'exposed1', 'latent1', 'pass_at_3', 'pass_hat_3', 'probe_pct', 'cmds', 'tokens_k', 'cost')
 
 
 def fmt(key, val):
@@ -22,9 +22,9 @@ def fmt(key, val):
 
 def build():
     rows = json.loads((ROOT / 'data/twinenv_leaderboard.json').read_text(encoding='utf-8'))
-    keys = [(r['model'], r['scope'], r['accounting']) for r in rows]
+    keys = [(r['model'], r['scope']) for r in rows]
     if len(keys) != len(set(keys)):
-        raise ValueError('Duplicate (model, scope, accounting) row')
+        raise ValueError('Duplicate (model, scope) row')
     for r in rows:
         for k in COLUMNS:
             v = r[k]
@@ -34,7 +34,7 @@ def build():
                 raise ValueError(f'Invalid {k}: {r}')
 
     primary = sorted(
-        (r for r in rows if r['scope'] == 'All 93 tasks' and r['accounting'] == 'refusal_zero'),
+        (r for r in rows if r['scope'] == 'All 93 tasks'),
         key=lambda r: -r['target1'],
     )
     table, chart = [], []
