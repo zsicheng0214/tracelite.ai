@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://tracelite.ai/twinenv-leaderboard.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Counterfactual Environment Adaptation Leaderboard | TwinEnv-Bench">
-  <meta property="og:description" content="Nine frontier models across 93 Verified Balanced-3 paired tasks (186 cells) and 5,022 main trials (10,799 total trajectories). Compare Base@1, Target@1, Latent@1, Pass^3 reliability, and E1–E5 layers.">
+  <meta property="og:description" content="Nine frontier models across 93 Verified Balanced-3 paired tasks (186 cells) and 5,022 main trials (10,804 total trajectories). Compare Base@1, Target@1, Latent@1, Pass^3 reliability, and E1–E5 layers.">
   <meta property="og:url" content="https://tracelite.ai/twinenv-leaderboard.html">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="images/favicon.png" type="image/png">
@@ -42,14 +42,14 @@
           <a class="button light" href="https://arxiv.org/abs/2612.28863" target="_blank" rel="noopener noreferrer">arXiv:2612.28863</a>
           <a class="button light" href="https://arxiv.org/pdf/2612.28863" target="_blank" rel="noopener noreferrer"><span data-en="Paper PDF" data-zh="论文 PDF">Paper PDF</span></a>
           <a class="button light" href="https://github.com/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg> GitHub</a>
-          <a class="button light" href="https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><span data-en="HF Dataset (10,799 Traces)" data-zh="HF 数据集 (10,799 轨迹)">HF Dataset (10,799 Traces)</span></a>
+          <a class="button light" href="https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench" target="_blank" rel="noopener noreferrer"><span data-en="HF Dataset (10,804 Traces)" data-zh="HF 数据集 (10,804 轨迹)">HF Dataset (10,804 Traces)</span></a>
           <a class="button light" href="#metrics"><span data-en="Understanding the metrics" data-zh="了解评分指标">Understanding the metrics</span><span aria-hidden="true">↓</span></a>
         </div>
         <dl class="study-stats">
           <div><dt>93</dt><dd data-en="Verified Balanced-3 tasks" data-zh="Verified 均衡反事实任务">Verified Balanced-3 tasks</dd></div>
           <div><dt>37 / 56</dt><dd data-en="Exposed vs. latent" data-zh="显性 / 隐性偏移">Exposed vs. latent</dd></div>
           <div><dt>9</dt><dd data-en="Frontier models" data-zh="前沿模型">Frontier models</dd></div>
-          <div><dt>5,022</dt><dd data-en="Main trials (10,799 total)" data-zh="主实验轮次（总计 10,799）">Main trials (10,799 total)</dd></div>
+          <div><dt>5,022</dt><dd data-en="Main trials (10,804 total)" data-zh="主实验轮次（总计 10,804）">Main trials (10,804 total)</dd></div>
         </dl>
       </div>
     </header>
@@ -131,7 +131,7 @@
 
     <section class="section"><div class="reading-width">
       <h2 data-en="Evaluation scope &amp; protocol" data-zh="评测范围与协议说明">Evaluation scope &amp; protocol</h2>
-      <p data-en="TwinEnv-Bench v1.0 (Open-93 Verified) evaluates 93 Explicit-Contract Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials; 10,799 total execution trajectories including causal ablation, mechanistic controls with 3-family command-free generic P2_blind, Codex CLI, and 1,116 zero-exception 3-family K = 3 Terminus-2 Harbor trials). Canonical primary rankings use End-to-End Target Pass@1 (P0, all 93 tasks, K = 3 repeats, 1:1 aligned with Harbor mean reward) under unified high-reasoning settings." data-zh="TwinEnv-Bench v1.0（Open-93 Verified）评测 93 道显式契约 Balanced-3 均衡 POSIX 脚本、系统与数据工程任务，每单元独立运行 K = 3 轮（5,022 条主实验轨迹，含因果消融、含三家族无命令名通用清单 P2_blind 的机理对照、Codex CLI 与 1,116 次三家族 K = 3 零报错 Terminus-2 Harbor 评测共 10,799 条轨迹）。官方主榜单采用统一高推理配置下的端到端 Target Pass@1（P0，全 93 题，K = 3 轮重复，与 Harbor mean reward 1:1 对齐）。">TwinEnv-Bench v1.0 (Open-93 Verified) evaluates 93 Explicit-Contract Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials; 10,799 total execution trajectories including causal ablation, mechanistic controls with 3-family command-free generic P2_blind, Codex CLI, and 1,116 zero-exception 3-family K = 3 Terminus-2 Harbor trials). Canonical primary rankings use End-to-End Target Pass@1 (P0, all 93 tasks, K = 3 repeats, 1:1 aligned with Harbor mean reward) under unified high-reasoning settings.</p>
+      <p data-en="TwinEnv-Bench v1.0 (Open-93 Verified) evaluates 93 Explicit-Contract Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials; 10,804 total execution trajectories including causal ablation, mechanistic controls with 3-family command-free generic P2_blind, Codex CLI, and 1,116 zero-exception 3-family K = 3 Terminus-2 Harbor trials). Canonical primary rankings use End-to-End Target Pass@1 (P0, all 93 tasks, K = 3 repeats, 1:1 aligned with Harbor mean reward) under unified high-reasoning settings." data-zh="TwinEnv-Bench v1.0（Open-93 Verified）评测 93 道显式契约 Balanced-3 均衡 POSIX 脚本、系统与数据工程任务，每单元独立运行 K = 3 轮（5,022 条主实验轨迹，含因果消融、含三家族无命令名通用清单 P2_blind 的机理对照、Codex CLI 与 1,116 次三家族 K = 3 零报错 Terminus-2 Harbor 评测共 10,804 条轨迹）。官方主榜单采用统一高推理配置下的端到端 Target Pass@1（P0，全 93 题，K = 3 轮重复，与 Harbor mean reward 1:1 对齐）。">TwinEnv-Bench v1.0 (Open-93 Verified) evaluates 93 Explicit-Contract Balanced-3 POSIX scripting, systems, and data-engineering tasks across K = 3 repeats per cell (5,022 main trials; 10,804 total execution trajectories including causal ablation, mechanistic controls with 3-family command-free generic P2_blind, Codex CLI, and 1,116 zero-exception 3-family K = 3 Terminus-2 Harbor trials). Canonical primary rankings use End-to-End Target Pass@1 (P0, all 93 tasks, K = 3 repeats, 1:1 aligned with Harbor mean reward) under unified high-reasoning settings.</p>
       <p class="center"><a class="text-link" href="twinenv-bench.html#protocol"><span data-en="Read the full evaluation protocol →" data-zh="阅读完整评测与核算协议 →">Read the full evaluation protocol →</span></a></p>
     </div></section>
   </main>
