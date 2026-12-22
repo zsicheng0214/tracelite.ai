@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atoll — Live Recursive Self-Improvement Observatory | TraceLite AI</title>
+  <meta name="description" content="Observe Atoll live: a 7-Ring Recursive Self-Improvement framework where open-weight models diagnose their own failures, author executable data curators and differentiable PyTorch losses, consolidate skills across 6 domains without forgetting, and govern their own outer-loop compute." />
+  <link rel="canonical" href="https://tracelite.ai/atoll/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TraceLite AI" />
+  <meta property="og:title" content="Atoll — Live Recursive Self-Improvement Observatory" />
+  <meta property="og:description" content="From 41.0% to 70.0% on Whole Sealed AA-Public-5 (1,138 tasks), 72.1% across 6 unified domains with zero forgetting, and live Level-5/6 self-authored PyTorch losses & outer-loop governance." />
+  <meta property="og:url" content="https://tracelite.ai/atoll/" />
+  <link rel="icon" type="image/png" href="../images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./atoll.css?v=20261222" />
+  <script src="../assets/site.js?v=20260930d" defer></script>
+  <script src="./atoll.js?v=20261222" defer></script>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="atoll-nav" aria-label="Primary navigation">
+    <div class="wrap">
+      <a class="nav-brand" href="../" aria-label="TraceLite AI Home">
+        <img src="../images/logo.png" alt="TraceLite AI" />
+        <span class="sep">/</span>
+        <span class="sub">ATOLL LIVE</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="./" aria-current="page" data-en="Observatory" data-zh="实时观测台">Observatory</a>
+          <a href="#sealed-aa" data-en="Sealed AA-5" data-zh="封存榜单">Sealed AA-5</a>
+          <a href="#domains" data-en="6-Domain Spine" data-zh="六域主干">6-Domain Spine</a>
+          <a href="#notebook" data-en="Lab Notebook" data-zh="科研手账">Lab Notebook</a>
+          <a href="../research.html" data-en="Research" data-zh="全部研究">Research</a>
+        </div>
+        <button id="langToggle" type="button" aria-label="切换为中文">中</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- EDITORIAL HERO -->
+  <header class="atoll-hero">
+    <div class="wrap">
+      <div class="hero-meta-row">
+        <span class="kicker" data-en="TRACELITE AI · 7-RING RECURSIVE SELF-IMPROVEMENT" data-zh="TRACELITE AI · 七环递归自进化系统">TRACELITE AI · 7-RING RECURSIVE SELF-IMPROVEMENT</span>
+        <span class="live-pill" id="livePill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="livePillText" data-en="LIVE TELEMETRY · SYNCING" data-zh="实时遥测 · 同步中">LIVE TELEMETRY · SYNCING</span>
+        </span>
+      </div>
+
+      <h1 data-en="Recursive Self-Improvement, Observed Live." data-zh="递归自进化，实时可观测。">Recursive Self-Improvement, Observed Live.</h1>
+      <p class="hero-lead" data-en="Atoll closes the weight-level recursive loop: an open-weight 9B model diagnoses its own execution failures, authors sandbox-verified Python data curators, bridge problem generators, and live differentiable PyTorch training losses, consolidates multi-domain gains into a single unified checkpoint without forgetting, and promotes its own weight to govern the next cycle." data-zh="Atoll 首次在权重层面打通真正的递归自进化闭环：一个开源 9B 模型自主诊断失败原因，在沙箱中亲自编写数据筛选器、零泄漏桥接出题器与可微 PyTorch 损失函数，将六大异构领域的收益整合进单一统一权重且零遗忘，并把升级后的新权重直接推上外循环总指挥，自主决定下一轮进化、升维与停机。">Atoll closes the weight-level recursive loop: an open-weight 9B model diagnoses its own execution failures, authors sandbox-verified Python data curators, bridge problem generators, and live differentiable PyTorch training losses, consolidates multi-domain gains into a single unified checkpoint without forgetting, and promotes its own weight to govern the next cycle.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#sealed-aa"><span data-en="Inspect Sealed AA-Public-5" data-zh="查看全封存 AA-Public-5 榜单">Inspect Sealed AA-Public-5</span> <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-outline" href="#notebook"><span data-en="Read Self-Authored PyTorch Losses" data-zh="解剖 AI 自写 PyTorch Loss 源码">Read Self-Authored PyTorch Losses</span></a>
+        <a class="btn btn-outline" href="https://github.com/TraceLite-AI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+      <!-- 4-COLUMN HEADLINE KPI STRIP -->
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-label" data-en="Whole Sealed AA-Public-5" data-zh="全封存官方 AA-Public-5">Whole Sealed AA-Public-5</div>
+          <div class="kpi-val num">70.01%<span class="delta">+29.0 pp</span></div>
+          <div class="kpi-sub" data-en="1,138 unsplit zero-touch tasks vs. 41.0% Base (Prompt-only: 40.5%)" data-zh="1,138 题整卷零训练对比基座 41.0%（纯改 Prompt 仅 40.5%）">1,138 unsplit zero-touch tasks vs. 41.0% Base (Prompt-only: 40.5%)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label" data-en="6-Domain Unified 9B" data-zh="六域合一单一 9B 权重">6-Domain Unified 9B</div>
+          <div class="kpi-val num">72.13%<span class="delta">0.0 pp drop</span></div>
+          <div class="kpi-sub" data-en="Continual-Omni-v03 · beats single-domain MBPP+ specialist by +1.68 pp" data-zh="Continual-Omni-v03 零遗忘 · MBPP+ 正迁移反超单科专家 +1.68 pp">Continual-Omni-v03 · beats single-domain MBPP+ specialist by +1.68 pp</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label" data-en="Meta-Omni-v02 (Layer-3)" data-zh="权重级元大脑盲考">Meta-Omni-v02 (Layer-3)</div>
+          <div class="kpi-val num">0→60%<span class="delta">100% P@2</span></div>
+          <div class="kpi-sub" data-en="Zero-shot Ring-1/3/5 PyTorch authoring blind exam (Base 0%, v01 40%)" data-zh="零样本手写 Ring-1/3/5 沙箱+真梯度盲考（基座 0% → v01 40% → 元大脑 60%）">Zero-shot Ring-1/3/5 PyTorch authoring blind exam (Base 0%, v01 40%)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label" data-en="Cross-Scale 4B · 0 Mentor" data-zh="跨尺寸 4B · 完全 0 导师">Cross-Scale 4B · 0 Mentor</div>
+          <div class="kpi-val num">11.7×<span class="delta">+31.9 pp</span></div>
+          <div class="kpi-sub" data-en="Qwen3.5-4B in 1 gen: Sealed GPQA 3.5% → 41.4%, OOD macro 21.2% → 53.1%" data-zh="Qwen3.5-4B 仅 1 代纯自产：封存 GPQA 3.5% → 41.4%，三榜均分 21.2% → 53.1%">Qwen3.5-4B in 1 gen: Sealed GPQA 3.5% → 41.4%, OOD macro 21.2% → 53.1%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 01: LIVE PULSE & LEVEL-6 AUTONOMOUS GOVERNOR -->
+    <section class="sec" id="live-pulse">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-idx" data-en="01 · REAL-TIME STREAM" data-zh="01 · 实时实验流">01 · REAL-TIME STREAM</span>
+            <h2 data-en="What the system is running right now" data-zh="系统此刻正在自主做什么">What the system is running right now</h2>
+            <p class="sec-desc" data-en="Read-only public telemetry sanitized of all infrastructure details. Updated automatically from our active Atoll Level-6 and Multi-Turn Docker evaluation pipelines." data-zh="严格脱敏的只读公开遥测（剥离一切集群与内部路径细节），自动同步 Atoll Level-6 自主调度与多轮 Docker 容器评测的实时状态。">Read-only public telemetry sanitized of all infrastructure details. Updated automatically from our active Atoll Level-6 and Multi-Turn Docker evaluation pipelines.</p>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--ink-3)" id="lastSyncTime">—</span>
+        </div>
+
+        <div class="pulse-grid">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" data-en="Active Evolution &amp; Verification Tracks" data-zh="正在运行的进化与评测赛道">Active Evolution &amp; Verification Tracks</span>
+              <span class="card-meta" data-en="Auto-refresh · 90s" data-zh="每 90 秒自动刷新">Auto-refresh · 90s</span>
+            </div>
+            <ul class="live-list" id="liveTasksList"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" data-en="Level-6 Autonomous Meta-Governor" data-zh="Level-6 自主元总指挥决策日志">Level-6 Autonomous Meta-Governor</span>
+              <span class="card-meta" data-en="On-Weight 9B Brain" data-zh="9B 权重自主决策">On-Weight 9B Brain</span>
+            </div>
+            <div class="gov-block" id="governorLog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SEALED ZERO-TOUCH AA-PUBLIC-5 -->
+    <section class="sec is-paper" id="sealed-aa">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-idx" data-en="02 · ZERO-TOUCH EXTERNAL PROOF" data-zh="02 · 零接触全封存官方榜单铁证">02 · ZERO-TOUCH EXTERNAL PROOF</span>
+            <h2 data-en="Whole Sealed AA-Public-5 Emergence" data-zh="整卷不拆分 AA-Public-5 跨代涌现">Whole Sealed AA-Public-5 Emergence</h2>
+            <p class="sec-desc" data-en="All 5 benchmarks (1,138 tasks total, including fresh 2025 AIME 2025 and LiveCodeBench v6) are evaluated 100% whole and unsplit with zero training overlap and zero API errors." data-zh="全部 5 套官方核心榜单（共 1,138 题，含 2025 全新 AIME 2025 与 LiveCodeBench v6）均整卷封存、0 题参与训练、api_errors = 0，彻底杜绝刷榜与泄漏。">All 5 benchmarks (1,138 tasks total, including fresh 2025 AIME 2025 and LiveCodeBench v6) are evaluated 100% whole and unsplit with zero training overlap and zero API errors.</p>
+          </div>
+          <div class="metric-tabs" role="group" aria-label="Select AA-Public-5 benchmark">
+            <button type="button" class="metric-btn" data-metric="macro" aria-pressed="true" data-en="Macro Avg" data-zh="5 榜宏平均">Macro Avg</button>
+            <button type="button" class="metric-btn" data-metric="gpqa" aria-pressed="false">GPQA-Diamond</button>
+            <button type="button" class="metric-btn" data-metric="aime" aria-pressed="false">AIME 24+25</button>
+            <button type="button" class="metric-btn" data-metric="ifeval" aria-pressed="false">IFEval</button>
+            <button type="button" class="metric-btn" data-metric="humaneval" aria-pressed="false">HumanEval+</button>
+            <button type="button" class="metric-btn" data-metric="lcb6" aria-pressed="false">LiveCodeBench v6</button>
+          </div>
+        </div>
+
+        <p class="mono" style="font-size:12px;color:var(--ink-2);margin-bottom:16px" id="aa5ChartSubtitle">AA-Public-5 Macro Average (1,138 Whole Sealed Tasks)</p>
+        <ol class="bar-chart" id="aa5BarChart"></ol>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-en="Model Checkpoint" data-zh="模型版本">Model Checkpoint</th>
+                <th>GPQA-D (198)</th>
+                <th>AIME 24/25 (60)</th>
+                <th>IFEval (541)</th>
+                <th>HumanEval+ (164)</th>
+                <th>LCB v6 (175)</th>
+                <th data-en="Macro (1,138)" data-zh="宏平均 (1,138)">Macro (1,138)</th>
+              </tr>
+            </thead>
+            <tbody id="aa5TableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- DIAGNOSTIC ABLATION PAIR: AB0/AB1 & AB3 4B -->
+        <div class="ablation-pair">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" data-en="AB0 &amp; AB1 · Beyond Anti-Truncation &amp; Prompting" data-zh="消融 AB0 &amp; AB1 · 击穿“只是治截断/改 Prompt”质疑">AB0 &amp; AB1 · Beyond Anti-Truncation &amp; Prompting</span>
+              <span class="badge badge-ink">Verified</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2);margin-bottom:14px" data-en="Adding an anti-truncation concise system prompt to Qwen3.5-9B Base (zero training) drops AA-Public-5 from 41.00% to 40.54% (−0.46 pp) and crashes HumanEval+ by −14.63 pp. Forensic item-level attribution confirms 54.8% of Atoll's gains (63.1% for 0-mentor Omni-v0) are pure non-truncated reasoning flips—including 100.0% of all gains on IFEval (+148 tasks) and HumanEval+ (+10 tasks), with 0 regressions on AIME and LiveCodeBench v6." data-zh="给 Qwen3.5-9B 基座加防截断简洁 Prompt（0 训练），AA-Public-5 均分反而从 41.00% 跌至 40.54%（−0.46 pp），HumanEval+ 暴崩 −14.63 pp。逐题归因实证：Atoll 净增的 +286 题中有 54.8%（0 导师 Omni-v0 高达 63.1%）是基座原本未截断却答错、进化后答对的纯推理跃迁——其中 IFEval（+148 题）与 HumanEval+（+10 题）100% 为零截断纯跃迁，AIME 与 LCB v6 均 0 退化。">Adding an anti-truncation concise system prompt to Qwen3.5-9B Base (zero training) drops AA-Public-5 from 41.00% to 40.54% (−0.46 pp) and crashes HumanEval+ by −14.63 pp. Forensic item-level attribution confirms 54.8% of Atoll's gains (63.1% for 0-mentor Omni-v0) are pure non-truncated reasoning flips—including 100.0% of all gains on IFEval (+148 tasks) and HumanEval+ (+10 tasks), with 0 regressions on AIME and LiveCodeBench v6.</p>
+            <ul class="nb-facts">
+              <li><span data-en="Pure Non-Truncated Reasoning Flips (v01)" data-zh="纯非截断推理翻转占比（v01）">Pure Non-Truncated Reasoning Flips (v01)</span><strong>54.8% (166 / 303)</strong></li>
+              <li><span data-en="Pure Reasoning Flips (0-Mentor Omni-v0)" data-zh="纯非截断推理翻转（完全 0 导师 Omni-v0）">Pure Reasoning Flips (0-Mentor Omni-v0)</span><strong>63.1% (164 / 260)</strong></li>
+              <li><span data-en="Zero-Truncation Gains on IFEval / HumanEval+" data-zh="IFEval / HumanEval+ 零截断跃迁比例">Zero-Truncation Gains on IFEval / HumanEval+</span><strong>100.0%</strong></li>
+              <li><span data-en="Regressions on Sealed AIME &amp; LCB v6" data-zh="封存 AIME 与 LiveCodeBench v6 退化题数">Regressions on Sealed AIME &amp; LCB v6</span><strong>0 / 235</strong></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" data-en="AB3 · Cross-Scale Qwen3.5-4B (0 Mentor, 1 Gen)" data-zh="消融 AB3 · 跨尺寸 Qwen3.5-4B（完全 0 导师 · 仅 1 代）">AB3 · Cross-Scale Qwen3.5-4B (0 Mentor, 1 Gen)</span>
+              <span class="badge badge-live">+31.86 pp OOD</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)" data-en="100% on-policy self-generated trajectories (129 SFT + 113 DPO) with zero teacher model. In a single generation, the 4B model surpasses untrained 9B Base (41.0%) on sealed AA suites (53.08%)." data-zh="100% 由 4B 模型自产自销（129 SFT + 113 DPO，0 外部老师）。仅进化 1 代，4B 小模型在全封存官方三榜的均分（53.08%）就大幅反超未训练的 9B 基座（41.00%）。">100% on-policy self-generated trajectories (129 SFT + 113 DPO) with zero teacher model. In a single generation, the 4B model surpasses untrained 9B Base (41.0%) on sealed AA suites (53.08%).</p>
+            <div class="mini-bar-list" id="ab3MiniBars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: 6-DOMAIN CONTINUAL SPINE & SPARKLINES -->
+    <section class="sec" id="domains">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-idx" data-en="03 · CONTINUAL MULTI-DOMAIN EVOLUTION" data-zh="03 · 六大异构领域持续进化与防遗忘主干">03 · CONTINUAL MULTI-DOMAIN EVOLUTION</span>
+            <h2 data-en="6-Domain Trajectories &amp; Unified Spine" data-zh="六科进化曲线与 Continual-Omni-v03 统一权重">6-Domain Trajectories &amp; Unified Spine</h2>
+            <p class="sec-desc" data-en="Solid emerald dots mark Ring-6 ADMIT promotions; hollow crimson rings mark honestly reported REJECT_ROLLBACK candidates. Naive sequential stacking (AB2) catastrophically forgets USACO (55.8% → 32.7%), whereas Continual-Omni-v03 retains all 6 domains at 72.13% macro." data-zh="实心青点代表通过 Ring-6 严苛门禁的 ADMIT 晋升代际；空心红圈代表诚实披露的 REJECT_ROLLBACK 拦截回滚代际。朴素顺序微调（AB2）会让 USACO 灾难性遗忘至 32.69%（−23.1 pp），而 Continual-Omni-v03 在单一权重内将六科宏平均推至 72.13%。">Solid emerald dots mark Ring-6 ADMIT promotions; hollow crimson rings mark honestly reported REJECT_ROLLBACK candidates. Naive sequential stacking (AB2) catastrophically forgets USACO (55.8% → 32.7%), whereas Continual-Omni-v03 retains all 6 domains at 72.13% macro.</p>
+          </div>
+          <span class="badge badge-ink">Unified Spine: 68.32% → 70.25% → 71.11%</span>
+        </div>
+
+        <div class="domain-grid" id="domainGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: LAB NOTEBOOK — SELF-AUTHORED ALGORITHMS, LOSSES & META-OMNI -->
+    <section class="sec is-paper" id="notebook">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-idx" data-en="04 · AUTONOMOUS ALGORITHM AUTHORING" data-zh="04 · AI 科研手账与自主编写算法源码">04 · AUTONOMOUS ALGORITHM AUTHORING</span>
+            <h2 data-en="Inside the Model's Lab Notebook" data-zh="解剖模型亲手写出的 Loss、出题器与停机决策">Inside the Model's Lab Notebook</h2>
+            <p class="sec-desc" data-en="Every artifact below—differentiable PyTorch preference losses, zero-leakage bridge task synthesizers, and outer-loop retirement policies—was authored autonomously by our 9B model inside AST-audited sandboxes." data-zh="下方展示的可微 PyTorch 损失函数、零泄漏桥接出题器与外循环止损策略，全部由 9B 模型在 AST + 真梯度沙箱中 0 人工代写独立产出。">Every artifact below—differentiable PyTorch preference losses, zero-leakage bridge task synthesizers, and outer-loop retirement policies—was authored autonomously by our 9B model inside AST-audited sandboxes.</p>
+          </div>
+        </div>
+
+        <div class="nb-tabs" role="tablist">
+          <button type="button" class="nb-tab" role="tab" data-tab="l5-loss" aria-selected="true" data-en="Level-5 · Self-Authored PyTorch Loss" data-zh="Level-5 · 自创可微 PyTorch Loss">Level-5 · Self-Authored PyTorch Loss</button>
+          <button type="button" class="nb-tab" role="tab" data-tab="meta-omni" aria-selected="false" data-en="Layer-3 · Learning to Optimize (Meta-Omni-v02)" data-zh="Layer-3 · 权重级学会优化（Meta-Omni-v02）">Layer-3 · Learning to Optimize (Meta-Omni-v02)</button>
+          <button type="button" class="nb-tab" role="tab" data-tab="l6-gov" aria-selected="false" data-en="Level-6 · Autonomous Outer-Loop Governor" data-zh="Level-6 · 自主外循环总指挥">Level-6 · Autonomous Outer-Loop Governor</button>
+          <button type="button" class="nb-tab" role="tab" data-tab="self-fix" aria-selected="false" data-en="Self-Correction · USACO G2 → G3 → G4" data-zh="翻车纠偏 · USACO G2 → G3 → G4">Self-Correction · USACO G2 → G3 → G4</button>
+        </div>
+
+        <!-- TAB 1: LEVEL-5 PYTORCH LOSS -->
+        <div class="nb-panel" id="panel-l5-loss">
+          <div class="nb-copy">
+            <h3 data-en="FocalCalibratedSimPOLoss (BBH G01 · Ring-6 ADMIT)" data-zh="FocalCalibratedSimPOLoss（BBH G01 · Ring-6 准入）">FocalCalibratedSimPOLoss (BBH G01 · Ring-6 ADMIT)</h3>
+            <p data-en="After Level-4 (Ring-4 data curation only) stalled for 3 consecutive generations on BIG-Bench Hard, opening Ring-5 allowed the 9B model (0 mentor, 0 web search) to invent a reference-free SimPO loss combining category-weighted Focal modulation, 5× asymmetric truncation penalties, and step-annealed target margins." data-zh="当纯 Level-4（仅改数据筛选）在 BIG-Bench Hard 上连续 3 代停滞不前后，Level-5 解锁 Ring-5 可微目标编写权——9B 模型在 0 导师、0 联网条件下，自主发明了融合类别 Focal 调制、5 倍非对称截断惩罚与步进退火目标边界的 SimPO 损失函数。">After Level-4 (Ring-4 data curation only) stalled for 3 consecutive generations on BIG-Bench Hard, opening Ring-5 allowed the 9B model (0 mentor, 0 web search) to invent a reference-free SimPO loss combining category-weighted Focal modulation, 5× asymmetric truncation penalties, and step-annealed target margins.</p>
+            <ul class="nb-facts">
+              <li><span data-en="Live A100 Autograd Steps / Fallbacks" data-zh="A100 真实反向传播步数 / 回退次数">Live A100 Autograd Steps / Fallbacks</span><strong>52 steps · 0 fallbacks</strong></li>
+              <li><span data-en="Held-Out Accuracy vs. Champion" data-zh="冻结留出准确率">Held-Out Accuracy vs. Champion</span><strong>85.65% (ADMIT)</strong></li>
+              <li><span data-en="Mean Reasoning Token Reduction" data-zh="推理平均 Token 压缩幅度">Mean Reasoning Token Reduction</span><strong style="color:var(--accent)">−28.4% (2,111 → 1,512)</strong></li>
+              <li><span data-en="External Mentor / Web Search Used" data-zh="调用外部老师 / 联网搜索">External Mentor / Web Search Used</span><strong>0 / 0</strong></li>
+            </ul>
+          </div>
+          <div class="code-box">
+            <div class="code-bar"><span>ring5_objective_focal_calibrated_simpo.py</span><span>PyTorch Autograd Verified</span></div>
+<pre><span class="kw">class</span> <span class="fn">FocalCalibratedSimPOLoss</span>:
+    <span class="kw">def</span> <span class="fn">compute_preference_loss</span>(
+        self, c_lp, r_lp, c_ref, r_ref, c_len, r_len, meta
+    ):
+        <span class="cm"># Reference-free length-normalized SimPO margin</span>
+        beta = float(meta.get(<span class="num">"dpo_beta"</span>, <span class="num">2.5</span>))
+        step_frac = float(meta.get(<span class="num">"step_frac"</span>, <span class="num">0.5</span>))
+        target_margin = <span class="num">0.5</span> + <span class="num">0.75</span> * step_frac  <span class="cm"># annealed margin</span>
+        margin = beta * (c_lp / c_len.clamp_min(<span class="num">1.0</span>) - r_lp / r_len.clamp_min(<span class="num">1.0</span>))
+
+        <span class="cm"># Focal weight concentrates gradient on hard low-margin categories</span>
+        <span class="kw">with</span> torch.no_grad():
+            p_win = torch.sigmoid(margin - target_margin)
+            focal_w = (<span class="num">1.0</span> - p_win).pow(<span class="num">2.0</span>)
+
+        <span class="cm"># 5x asymmetric penalty on truncated overthink rejections</span>
+        trunc_w = <span class="num">5.0</span> <span class="kw">if</span> meta.get(<span class="num">"is_truncated_rejected"</span>) <span class="kw">else</span> <span class="num">1.0</span>
+        loss = -(focal_w * trunc_w * F.logsigmoid(margin - target_margin)).mean()
+        <span class="kw">return</span> loss, margin.detach().mean()</pre>
+          </div>
+        </div>
+
+        <!-- TAB 2: META-OMNI-V02 -->
+        <div class="nb-panel" id="panel-meta-omni" hidden>
+          <div class="nb-copy">
+            <h3 data-en="Weight-Level Meta-Optimization: 0% → 40% → 60% (100% Pass@2)" data-zh="权重级“学会优化”三方盲考：0% → 40% → 60%（Pass@2 100%）">Weight-Level Meta-Optimization: 0% → 40% → 60% (100% Pass@2)</h3>
+            <p data-en="Unlike code-only self-modification over frozen API models (e.g., HyperAgents), Atoll trains Meta-Omni-v02 weights directly on Ring-6-rewarded Level-4 &amp; Level-5 scientist traces. On 10 unseen zero-shot multi-ring authoring exams (AST + 8-gram leakage + live PyTorch loss.backward() gradient grading), Meta-Omni-v02 reaches 60.0% 1-shot and 5/5 (100%) Pass@2." data-zh="不同于在冻结闭源模型上改外挂代码的路线（如 HyperAgents），Atoll 直接用 Ring-6 奖励标记的真实科研进化轨迹反向训练 9B 权重（Meta-Omni-v02）。在 10 场全新零样本高难盲考（AST + 8-gram 防泄漏 + PyTorch 真反向传播梯度判分）中，一次性通过率从 Base 0% → 纯解题大脑 40% → 元大脑 60%（5 项全新命题 Pass@2 100% 全通）。">Unlike code-only self-modification over frozen API models (e.g., HyperAgents), Atoll trains Meta-Omni-v02 weights directly on Ring-6-rewarded Level-4 &amp; Level-5 scientist traces. On 10 unseen zero-shot multi-ring authoring exams (AST + 8-gram leakage + live PyTorch loss.backward() gradient grading), Meta-Omni-v02 reaches 60.0% 1-shot and 5/5 (100%) Pass@2.</p>
+            <p data-en="Live unseen-domain transfer: dropped cold into 285-discipline SuperGPQA (never seen in Level-5 training), Meta-Omni-v02 authored BOTH a STEM bridge synthesizer and a discipline-adaptive PyTorch Focal DPO loss with 0 fallbacks—jumping Base 31.5% → 60.0% (+28.5 pp) in one 43-minute generation (+17.0 pp higher and −34.5% fewer tokens than concurrent Ring-4-only L4 G8)." data-zh="跨未见领域实弹验证：将 Meta-Omni-v02 空降到 Level-5 从未见过的 285 学科 SuperGPQA，它 0 导师 0 联网写出双环插件（Ring-1 STEM 桥接出题器 + Ring-5 学科自适应 Focal PyTorch Loss，36 步零回退），单代 43 分钟把基座从 31.5% 拉到 60.0%（+28.5 pp），暴打同期纯 Ring-4 的 L4 G8（43.0%）整整 +17.0 pp 且省 34.5% token。">Live unseen-domain transfer: dropped cold into 285-discipline SuperGPQA (never seen in Level-5 training), Meta-Omni-v02 authored BOTH a STEM bridge synthesizer and a discipline-adaptive PyTorch Focal DPO loss with 0 fallbacks—jumping Base 31.5% → 60.0% (+28.5 pp) in one 43-minute generation (+17.0 pp higher and −34.5% fewer tokens than concurrent Ring-4-only L4 G8).</p>
+          </div>
+          <div class="meta-exam-box">
+            <div class="card-head" style="margin-bottom:20px">
+              <span class="card-title" data-en="10-Trial Zero-Shot Multi-Ring Authoring Blind Exam" data-zh="10 场全新零样本多环算法编写盲考对比">10-Trial Zero-Shot Multi-Ring Authoring Blind Exam</span>
+              <span class="card-meta">Ring-1 · Ring-3 · Ring-5</span>
+            </div>
+            <div class="exam-row">
+              <div class="exam-top"><strong>Qwen3.5-9B Base</strong><span class="num">0.0% (0 / 10)</span></div>
+              <div class="exam-track"><div class="exam-fill" style="width:2%"></div></div>
+              <div class="exam-sub">Ring-5: 0/4 · Ring-1: 0/4 · Ring-3: 0/2 · Pass@2: 0/5 (0%)</div>
+            </div>
+            <div class="exam-row">
+              <div class="exam-top"><strong>Continual-Omni-v01 <span style="font-weight:400;color:var(--ink-2)">(Solver-Only Recursive Brain)</span></strong><span class="num">40.0% (4 / 10)</span></div>
+              <div class="exam-track"><div class="exam-fill" style="width:40%"></div></div>
+              <div class="exam-sub">Ring-5: 1/4 · Ring-1: 1/4 · Ring-3: 2/2 · Pass@2: 3/5 (60%) — Proves Level-4 R</div>
+            </div>
+            <div class="exam-row">
+              <div class="exam-top"><strong>Meta-Omni-v02 <span style="font-weight:400;color:var(--accent)">(Layer-3 Weight-Level Meta-Brain)</span></strong><span class="num" style="color:var(--accent)">60.0% (6 / 10)</span></div>
+              <div class="exam-track"><div class="exam-fill is-accent" style="width:60%"></div></div>
+              <div class="exam-sub">Ring-5: 2/4 (2×) · Ring-1: 2/4 (2×) · Ring-3: 2/2 (100%) · <strong>Pass@2: 5/5 (100%)</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LEVEL-6 GOVERNOR -->
+        <div class="nb-panel" id="panel-l6-gov" hidden>
+          <div class="nb-copy">
+            <h3 data-en="Closing the Outer Loop: Editable Ring-7 Governance &amp; Self-Stopping" data-zh="打通外循环：可自修改 Ring-7 调度权与自主停机">Closing the Outer Loop: Editable Ring-7 Governance &amp; Self-Stopping</h3>
+            <p data-en="Combining HyperAgents' metacognitive outer-loop paradigm with Atoll's weight-level evolution, Level-6 hands compute allocation, Stepping-Stone Archive curation, persistent Meta-Memory, editable Ring-7 selector code, and formal STOP authority directly to our promoted 9B weight (Continual-Omni-v03)." data-zh="吸收 HyperAgents 的外循环元认知自修改范式并与 Atoll 的权重进化合体，Level-6 将算力分配、30 节点踩脚石进化树档案、持久化元记忆、可改写 Ring-7 选择器代码以及正式停机权全部交给咱们自己进化出的 9B 权重（Continual-Omni-v03）。">Combining HyperAgents' metacognitive outer-loop paradigm with Atoll's weight-level evolution, Level-6 hands compute allocation, Stepping-Stone Archive curation, persistent Meta-Memory, editable Ring-7 selector code, and formal STOP authority directly to our promoted 9B weight (Continual-Omni-v03).</p>
+            <p data-en="In Cycle 1, with zero human steering, the 9B Governor audited all 30 stepping stones, authored its own stagnation retirement rule into meta_memory.json, formally retired math500_hard and usaco after their 4+ rejection streaks, and reallocated 3 GPUs to under-explored tracks (reasoning_gym_hard, mmlu_pro, mbpp_plus)." data-zh="在 Cycle 1 实战中，完全零人工干预下，9B 元总指挥自主审计了全部 30 个历史踩脚石，自己写下《饱和淘汰策略》存入持久记忆，正式退休了连撞 4+ 代墙的 math500_hard 与 usaco，并自动把 3 张 A100 转投最欠探索的 reasoning_gym_hard、mmlu_pro 与 mbpp_plus。">In Cycle 1, with zero human steering, the 9B Governor audited all 30 stepping stones, authored its own stagnation retirement rule into meta_memory.json, formally retired math500_hard and usaco after their 4+ rejection streaks, and reallocated 3 GPUs to under-explored tracks (reasoning_gym_hard, mmlu_pro, mbpp_plus).</p>
+          </div>
+          <div class="code-box">
+            <div class="code-bar"><span>level6_governor/cycle_01/governor_decision.json</span><span>Brain: l4_continual_omni_v03</span></div>
+<pre>{
+  <span class="kw">"cycle"</span>: <span class="num">1</span>,
+  <span class="kw">"decision_type"</span>: <span class="fn">"DISPATCH_EXPERIMENTS"</span>,
+  <span class="kw">"retirements"</span>: [
+    {<span class="kw">"benchmark"</span>: <span class="fn">"math500_hard"</span>, <span class="kw">"reason"</span>: <span class="cm">"4+ L4 rejection streak; negative deltas (-1.5..-16.5)"</span>},
+    {<span class="kw">"benchmark"</span>: <span class="fn">"usaco"</span>,        <span class="kw">"reason"</span>: <span class="cm">"4+ L4 rejection streak; negative deltas (-8.6..-15.4)"</span>}
+  ],
+  <span class="kw">"memory_updates"</span>: [{
+    <span class="kw">"key"</span>: <span class="fn">"stagnation_retirement_policy"</span>,
+    <span class="kw">"insight"</span>: <span class="cm">"Retire tracks with 4+ L4 rejects &amp; negative deltas immediately. Escalate to L5 only if incumbent &gt; 60% and streak &lt;= 3."</span>
+  }],
+  <span class="kw">"actions"</span>: [
+    {<span class="kw">"action_type"</span>: <span class="fn">"RUN_L4"</span>, <span class="kw">"benchmark"</span>: <span class="fn">"reasoning_gym_hard"</span>},
+    {<span class="kw">"action_type"</span>: <span class="fn">"RUN_L4"</span>, <span class="kw">"benchmark"</span>: <span class="fn">"mmlu_pro"</span>},
+    {<span class="kw">"action_type"</span>: <span class="fn">"RUN_L4"</span>, <span class="kw">"benchmark"</span>: <span class="fn">"mbpp_plus"</span>}
+  ]
+}</pre>
+          </div>
+        </div>
+
+        <!-- TAB 4: SELF-CORRECTION -->
+        <div class="nb-panel" id="panel-self-fix" hidden>
+          <div class="nb-copy">
+            <h3 data-en="Hypothesis → Rollback → Causal Self-Correction (USACO G2 → G3 → G4)" data-zh="试错 → 门禁拦截 → 读错题本自主纠偏（USACO G2 → G3 → G4）">Hypothesis → Rollback → Causal Self-Correction (USACO G2 → G3 → G4)</h3>
+            <p data-en="True open-ended evolution fails often—and recovers causally. After USACO G2 reached 51.92%, G3 aggressively compressed reasoning chains (ultra_brevity_anti_trunc_curator) and dropped to 41.35%. Ring-6 immediately executed REJECT_ROLLBACK, protecting the spine." data-zh="真正的开放式科学进化必然伴随失败——关键在于能否从失败里做出因果修正。USACO G2 冲上 51.92% 后，G3 试图无脑压缩推理链导致算法思路断裂跌到 41.35%，Ring-6 门禁当场触发 REJECT_ROLLBACK 保住主线权重。">True open-ended evolution fails often—and recovers causally. After USACO G2 reached 51.92%, G3 aggressively compressed reasoning chains (ultra_brevity_anti_trunc_curator) and dropped to 41.35%. Ring-6 immediately executed REJECT_ROLLBACK, protecting the spine.</p>
+            <p data-en="In G4 (zero external mentor), the Scientist Brain read G3's failure trace in LabNotebook, explicitly diagnosed the difference between productive deep search and repetitive overthink loops, and authored smart_trunc_aware_multi_budget_dpo—surging to 55.77% (3.87× Gen-0 Base)!" data-zh="到了 G4（全程 0 外部导师），模型主动读取 G3 的失败手账，精准区分出“有效长链算法搜索”与“垃圾复读死循环”，重写 smart_trunc_aware_multi_budget_dpo，一把反杀冲上 55.77%（Gen-0 基座的 3.87 倍）！">In G4 (zero external mentor), the Scientist Brain read G3's failure trace in LabNotebook, explicitly diagnosed the difference between productive deep search and repetitive overthink loops, and authored smart_trunc_aware_multi_budget_dpo—surging to 55.77% (3.87× Gen-0 Base)!</p>
+          </div>
+          <div class="meta-exam-box">
+            <div class="card-head" style="margin-bottom:18px">
+              <span class="card-title" data-en="USACO Closed-Loop Trajectory (0 External Mentor)" data-zh="USACO 零导师闭环演进轨迹">USACO Closed-Loop Trajectory (0 External Mentor)</span>
+              <span class="card-meta">104 Frozen Tasks</span>
+            </div>
+            <div class="exam-row">
+              <div class="exam-top"><strong>Gen-0 · Qwen3.5-9B Base</strong><span class="num">14.42%</span></div>
+              <div class="exam-track"><div class="exam-fill" style="width:14.4%;background:#A3A3A0"></div></div>
+              <div class="exam-sub">Severe overthink truncation across competitive algorithms</div>
+            </div>
+            <div class="exam-row">
+              <div class="exam-top"><strong>Gen-2 · ADMIT</strong><span class="num">51.92%</span></div>
+              <div class="exam-track"><div class="exam-fill" style="width:51.9%"></div></div>
+              <div class="exam-sub">+37.50 pp · Initial anti-truncation DPO breakthrough</div>
+            </div>
+            <div class="exam-row">
+              <div class="exam-top"><strong style="color:var(--danger)">Gen-3 · REJECT_ROLLBACK (Over-compressed)</strong><span class="num" style="color:var(--danger)">41.35% (−10.57 pp)</span></div>
+              <div class="exam-track"><div class="exam-fill" style="width:41.35%;background:#B91C1C"></div></div>
+              <div class="exam-sub">ultra_brevity_anti_trunc_curator cut valid algorithmic search — blocked by Ring-6</div>
+            </div>
+            <div class="exam-row">
+              <div class="exam-top"><strong style="color:var(--accent)">Gen-4 · Self-Corrected ADMIT (New Record!)</strong><span class="num" style="color:var(--accent)">55.77% (3.87×)</span></div>
+              <div class="exam-track"><div class="exam-fill is-accent" style="width:55.77%"></div></div>
+              <div class="exam-sub">smart_trunc_aware_multi_budget_dpo · preserves deep search while pruning loops</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="atoll-footer">
+    <div class="wrap">
+      <div class="f-left">
+        <a href="../" style="display:inline-block"><img src="../images/logo.png" alt="TraceLite AI" style="height:24px;filter:brightness(0) invert(1)" /></a>
+        <p data-en="Trace the evolution of intelligence." data-zh="追踪演化，洞察智能。">Trace the evolution of intelligence.</p>
+      </div>
+      <div class="f-links">
+        <a href="../" data-en="Home" data-zh="官网首页">Home</a>
+        <a href="../research.html" data-en="Research" data-zh="研究">Research</a>
+        <a href="../twinenv-bench.html">TwinEnv-Bench</a>
+        <a href="../timeline.html" data-en="Timeline" data-zh="时间线">Timeline</a>
+        <a href="https://github.com/TraceLite-AI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 TRACELITE AI · ATOLL RSI OBSERVATORY</span>
+      <span data-en="PUBLIC READ-ONLY TELEMETRY · ZERO PRIVATE CREDENTIALS" data-zh="公开只读遥测 · 严格脱敏零敏感信息">PUBLIC READ-ONLY TELEMETRY · ZERO PRIVATE CREDENTIALS</span>
+    </div>
+  </footer>
+</body>
+</html>
