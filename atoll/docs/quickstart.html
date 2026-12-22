@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. 快速开始 &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/quickstart.html" />
+      <script src="static/jquery.js?v=5d32c60e"></script>
+      <script src="static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=d786bb5c"></script>
+      <script src="static/doctools.js?v=9bcbadda"></script>
+      <script src="static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="static/copybutton.js?v=f313ed75"></script>
+      <script src="static/translations.js?v=beaddf03"></script>
+      <script src="static/atoll.js"></script>
+    <script src="static/js/theme.js"></script>
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="3. 任务与数据划分" href="datasets.html" />
+    <link rel="prev" title="1. 认识 Atoll" href="introduction.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="en" href="en/quickstart.html">English</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. 认识 Atoll</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. 快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quickstart-part-1">2.1. 安装与检查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#harbor">2.2. 从 Harbor 导入任务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quickstart-part-3">2.3. 跑通一代</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quickstart-part-4">2.4. 检查产物</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. 任务与数据划分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. 七环训练闭环</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. 从失败轨迹到训练样本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. 接入训练后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. 评测与泛化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. 自主等级与递归改进</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. 插件开发</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. 命令行速查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. 常见问题</a></li>
+</ul>
+
+  <div class="project-links">
+    <a href="../framework/">Atoll 项目主页</a>
+    <a href="../hub/">插件中心</a>
+    <a href="../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>快速开始</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/quickstart.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="id1">
+<h1><span class="section-number">2. </span>快速开始<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="quickstart-part-1">
+<span id="id2"></span><h2><span class="section-number">2.1. </span>安装与检查<a class="headerlink" href="#quickstart-part-1" title="Link to this heading"></a></h2>
+<p>需要 Python 3.11 或更高版本、Git 和 uv。Atoll 的代码仓库目前为私有，克隆和查看源码需要访问权限。文档与 <a class="reference external" href="https://tracelite.ai/atoll/hub/">插件中心</a> 可公开浏览。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/TraceLite-AI/atoll.git
+<span class="nb">cd</span><span class="w"> </span>atoll
+uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>dev
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>plugins
+</pre></div>
+</div>
+<p>确认输出中能找到 <code class="docutils literal notranslate"><span class="pre">mock</span></code> 、 <code class="docutils literal notranslate"><span class="pre">noop</span></code> 和 <code class="docutils literal notranslate"><span class="pre">holdout</span></code> 。后续命令都在仓库根目录运行。已有本地副本时，可跳过克隆。</p>
+</section>
+<section id="harbor">
+<span id="quickstart-part-2"></span><h2><span class="section-number">2.2. </span>从 Harbor 导入任务<a class="headerlink" href="#harbor" title="Link to this heading"></a></h2>
+<p>将路径替换为包含多个独立任务组的目录。为示例选择未使用过的实验名和配置文件名，避免与已有运行混用。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>import<span class="w"> </span>/path/to/harbor/tasks<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--experiment<span class="w"> </span>first_loop<span class="w"> </span>--preset<span class="w"> </span>minimal<span class="w"> </span>--runner<span class="w"> </span>mock<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--heldout-ratio<span class="w"> </span><span class="m">0</span>.3<span class="w"> </span>--final-ratio<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span>--out<span class="w"> </span>first.yaml
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>config<span class="w"> </span>-c<span class="w"> </span>first.yaml
+</pre></div>
+</div>
+<p>导入成功时，终端会显示任务数和配置路径。查看展开的配置，确认 <code class="docutils literal notranslate"><span class="pre">benchmark.source</span></code> 指向正确路径，<code class="docutils literal notranslate"><span class="pre">rings.runner</span></code> 选择了 <code class="docutils literal notranslate"><span class="pre">mock</span></code> ，训练器为 <code class="docutils literal notranslate"><span class="pre">noop</span></code> 。</p>
+</section>
+<section id="quickstart-part-3">
+<span id="id4"></span><h2><span class="section-number">2.3. </span>跑通一代<a class="headerlink" href="#quickstart-part-3" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>loop<span class="w"> </span>-c<span class="w"> </span>first.yaml<span class="w"> </span>--generations<span class="w"> </span><span class="m">1</span>
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>inspect<span class="w"> </span>-c<span class="w"> </span>first.yaml<span class="w"> </span>--gen<span class="w"> </span><span class="m">1</span>
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>doctor<span class="w"> </span>-c<span class="w"> </span>first.yaml
+</pre></div>
+</div>
+<p>首条命令建立 Gen 0 基线，再执行 Gen 1。即使候选没有被接纳，也可以检查准入报告。<code class="docutils literal notranslate"><span class="pre">doctor</span></code> 检查当前配置、划分和运行记录。逐条阅读警告，定位缺失项。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>模拟运行器生成尝试，空训练器不更新权重。这里的分数仅用于核对执行流程，不能用来报告模型能力。</p>
+</div>
+</section>
+<section id="quickstart-part-4">
+<span id="id5"></span><h2><span class="section-number">2.4. </span>检查产物<a class="headerlink" href="#quickstart-part-4" title="Link to this heading"></a></h2>
+<p>默认输出根目录是 <code class="docutils literal notranslate"><span class="pre">.atoll/runs/first_loop/</span></code> 。先查看 <code class="docutils literal notranslate"><span class="pre">split_manifest.json</span></code> ，再打开 <code class="docutils literal notranslate"><span class="pre">gen_1/gate_report.md</span></code> 查看准入理由。若生成了后续计划，检查 <code class="docutils literal notranslate"><span class="pre">gen_1/next_gen_plan.yaml</span></code> 。</p>
+<p>想知道一次失败能否变成训练数据，继续阅读 <a class="reference internal" href="curation.html"><span class="doc">从失败轨迹到训练样本</span></a> 。切换到实际训练前，请阅读 <a class="reference internal" href="training.html"><span class="doc">接入训练后端</span></a> 。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="introduction.html" class="btn btn-neutral float-left" title="1. 认识 Atoll" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="datasets.html" class="btn btn-neutral float-right" title="3. 任务与数据划分" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, TraceLite AI。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

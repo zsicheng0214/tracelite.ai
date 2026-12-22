@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Training backends &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/en/training.html" />
+      <script src="../static/jquery.js?v=5d32c60e"></script>
+      <script src="../static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=01f34227"></script>
+      <script src="../static/doctools.js?v=9bcbadda"></script>
+      <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../static/copybutton.js?v=f313ed75"></script>
+      <script src="../static/atoll.js"></script>
+    <script src="../static/js/theme.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Evaluation and generalization" href="evaluation.html" />
+    <link rel="prev" title="5. From failed attempts to training data" href="curation.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="zh-CN" href="../training.html">中文</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. Tasks and data splits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. The seven-ring loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. From failed attempts to training data</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Training backends</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#choose-a-trainer">6.1. Choose a trainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#connect-an-external-script">6.2. Connect an external script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verify-the-lora-handoff">6.3. Verify the LoRA handoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reuse-a-configuration">6.4. Reuse a configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. Evaluation and generalization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. Autonomy and recursive improvement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. Plugin development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. Troubleshooting</a></li>
+</ul>
+
+  <div class="project-links">
+    <a href="../../framework/">Atoll home</a>
+    <a href="../../hub/">Plugin Hub</a>
+    <a href="../../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Training backends</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/training.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="training-backends">
+<h1><span class="section-number">6. </span>Training backends<a class="headerlink" href="#training-backends" title="Link to this heading"></a></h1>
+<section id="choose-a-trainer">
+<span id="training-part-1"></span><h2><span class="section-number">6.1. </span>Choose a trainer<a class="headerlink" href="#choose-a-trainer" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">noop</span></code> to check the handoff. To update weights, prepare a model and a real training script. Use <code class="docutils literal notranslate"><span class="pre">command</span></code> for an external entry point or <code class="docutils literal notranslate"><span class="pre">lora_script</span></code> for a LoRA workflow that exports a merged checkpoint.</p>
+<p>The runner collects attempts. The trainer consumes curated examples. You can change them independently. Check that the next runner can load the new model before planning multiple generations.</p>
+</section>
+<section id="connect-an-external-script">
+<span id="training-part-2"></span><h2><span class="section-number">6.2. </span>Connect an external script<a class="headerlink" href="#connect-an-external-script" title="Link to this heading"></a></h2>
+<p>Replace the example <code class="docutils literal notranslate"><span class="pre">train.py</span></code> with your entry point and match its arguments. Inspect the resolved configuration before training.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">plugin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">command</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<span class="w">        </span><span class="no">python train.py</span>
+<span class="w">        </span><span class="no">--dataset "{dataset_json}"</span>
+<span class="w">        </span><span class="no">--recipe "{recipe_json}"</span>
+<span class="w">        </span><span class="no">--base "{base_checkpoint_json}"</span>
+<span class="w">        </span><span class="no">--out "{out_dir}"</span>
+</pre></div>
+</div>
+<p>The command trainer writes <code class="docutils literal notranslate"><span class="pre">dataset.json</span></code>, <code class="docutils literal notranslate"><span class="pre">recipe.json</span></code> and <code class="docutils literal notranslate"><span class="pre">base_checkpoint.json</span></code> in the generation's <code class="docutils literal notranslate"><span class="pre">trainer/</span></code> directory. It substitutes the paths and output directory into the command. The script can report checkpoint information in <code class="docutils literal notranslate"><span class="pre">checkpoint.json</span></code>.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">supports_objective:</span> <span class="pre">true</span></code> only when the script can load <code class="docutils literal notranslate"><span class="pre">{objective_path}</span></code> and record the actual <code class="docutils literal notranslate"><span class="pre">objective_sha256</span></code> in the checkpoint metrics.</p>
+</section>
+<section id="verify-the-lora-handoff">
+<span id="training-part-3"></span><h2><span class="section-number">6.3. </span>Verify the LoRA handoff<a class="headerlink" href="#verify-the-lora-handoff" title="Link to this heading"></a></h2>
+<p>The <a class="reference external" href="https://tracelite.ai/atoll/hub/#/plugin/trainer/lora_script">LoRA script trainer</a> expects a <code class="docutils literal notranslate"><span class="pre">merged_dir</span></code> in training metrics. Verify the path and load the model on the serving side. Multi-turn training requires <code class="docutils literal notranslate"><span class="pre">multi_turn</span></code> and a compatible script.</p>
+<p>Check sample counts, the actual objective and checkpoint loading with a small batch first. Verify that conversations, reasoning fields and tool calls survive serialization.</p>
+</section>
+<section id="reuse-a-configuration">
+<span id="training-part-4"></span><h2><span class="section-number">6.4. </span>Reuse a configuration<a class="headerlink" href="#reuse-a-configuration" title="Link to this heading"></a></h2>
+<p>The <a class="reference external" href="https://tracelite.ai/atoll/hub/#/recipes">recipe catalog</a> includes Harbor, Holmes, single-GPU QA and agent examples. Replace local paths before running. Record that the human control in the single-GPU QA example uses <code class="docutils literal notranslate"><span class="pre">shortest_correct</span></code> when designing an ablation.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="curation.html" class="btn btn-neutral float-left" title="5. From failed attempts to training data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="evaluation.html" class="btn btn-neutral float-right" title="7. Evaluation and generalization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TraceLite AI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

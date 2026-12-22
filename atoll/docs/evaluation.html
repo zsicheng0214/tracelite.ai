@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. 评测与泛化 &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/evaluation.html" />
+      <script src="static/jquery.js?v=5d32c60e"></script>
+      <script src="static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=d786bb5c"></script>
+      <script src="static/doctools.js?v=9bcbadda"></script>
+      <script src="static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="static/copybutton.js?v=f313ed75"></script>
+      <script src="static/translations.js?v=beaddf03"></script>
+      <script src="static/atoll.js"></script>
+    <script src="static/js/theme.js"></script>
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="8. 自主等级与递归改进" href="autonomy.html" />
+    <link rel="prev" title="6. 接入训练后端" href="training.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="en" href="en/evaluation.html">English</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. 认识 Atoll</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. 快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. 任务与数据划分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. 七环训练闭环</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. 从失败轨迹到训练样本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. 接入训练后端</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. 评测与泛化</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#evaluation-part-1">7.1. 固定比较条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evaluation-part-2">7.2. 测量噪声与准入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evaluation-part-3">7.3. 长度预算对照</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evaluation-part-4">7.4. 最终封存评测</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. 自主等级与递归改进</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. 插件开发</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. 命令行速查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. 常见问题</a></li>
+</ul>
+
+  <div class="project-links">
+    <a href="../framework/">Atoll 项目主页</a>
+    <a href="../hub/">插件中心</a>
+    <a href="../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>评测与泛化</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/evaluation.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="id1">
+<h1><span class="section-number">7. </span>评测与泛化<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="evaluation-part-1">
+<span id="id2"></span><h2><span class="section-number">7.1. </span>固定比较条件<a class="headerlink" href="#evaluation-part-1" title="Link to this heading"></a></h2>
+<p>让基线与候选使用相同的任务、提示、验证器、采样次数和输出预算。确认评测端未继承训练侧的修复或额外提示。默认 <code class="docutils literal notranslate"><span class="pre">eval.rerun_baseline</span></code> 为真，每代重新评价基线，减少不同时段运行带来的差异。</p>
+<p>在留出集上做的准入决定会影响后续训练。要回答能否泛化，还需要独立的封存题或事先隔离的其他任务集。</p>
+</section>
+<section id="evaluation-part-2">
+<span id="id3"></span><h2><span class="section-number">7.2. </span>测量噪声与准入<a class="headerlink" href="#evaluation-part-2" title="Link to this heading"></a></h2>
+<p>用已生成的基线重复评测，观察同一检查点的波动。<code class="docutils literal notranslate"><span class="pre">first.yaml</span></code> 沿用入门示例，做真实测量时请替换为实际运行配置。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>noise<span class="w"> </span>-c<span class="w"> </span>first.yaml<span class="w"> </span>--gen<span class="w"> </span><span class="m">0</span><span class="w"> </span>--repeats<span class="w"> </span><span class="m">3</span>
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>doctor<span class="w"> </span>-c<span class="w"> </span>first.yaml
+</pre></div>
+</div>
+<p><a class="reference external" href="https://tracelite.ai/atoll/hub/#/plugin/gate/paired_stat">配对统计准入</a> 按匹配任务比较候选与基线。优先检查有效配对数、差值的置信区间和噪声水平。通过率从 40% 到 43% 的绝对差是 3 个百分点。</p>
+</section>
+<section id="evaluation-part-3">
+<span id="id5"></span><h2><span class="section-number">7.3. </span>长度预算对照<a class="headerlink" href="#evaluation-part-3" title="Link to this heading"></a></h2>
+<p>准备一个能运行问答评测的 <code class="docutils literal notranslate"><span class="pre">qa.yaml</span></code> ，替换下面两个模型路径，确保上下文容量容纳输入与最大输出。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>token-caps<span class="w"> </span>-c<span class="w"> </span>qa.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--models<span class="w"> </span><span class="nv">base</span><span class="o">=</span>/models/base<span class="w"> </span><span class="nv">candidate</span><span class="o">=</span>/models/candidate<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--caps<span class="w"> </span><span class="m">8192</span>,16384,30000<span class="w"> </span>--samples<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">token-caps</span></code> 对每个模型按最大预算生成指定数量的答案，再用同一批答案计算较小预算的分数。它使用留出题。上面三个数字是示例预算，并非各基准的统一上限。</p>
+<ul class="simple">
+<li><p><strong>按时完成</strong> 要求输出 token 数不超过预算，且终止原因不是 <code class="docutils literal notranslate"><span class="pre">length</span></code> 。</p></li>
+<li><p><strong>通过</strong> 还要求 <code class="docutils literal notranslate"><span class="pre">raw_reward</span></code> 至少为 1。基础设施失败和缺失奖励的回答不计入有效记录。</p></li>
+<li><p><strong>解释结果</strong> 时把正确率和未完成比例一起读。若短预算下领先、长预算下差距缩小，说明按时完成可能贡献了部分收益。还要在独立的长推理任务上比较，才能判断能力是否受损。</p></li>
+</ul>
+</section>
+<section id="evaluation-part-4">
+<span id="id6"></span><h2><span class="section-number">7.4. </span>最终封存评测<a class="headerlink" href="#evaluation-part-4" title="Link to this heading"></a></h2>
+<p>只在留有 <code class="docutils literal notranslate"><span class="pre">final</span></code> 任务并且配置已冻结的实验上使用以下命令。它比较基线和最后获准的检查点。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>final<span class="w"> </span>-c<span class="w"> </span>atoll.yaml
+</pre></div>
+</div>
+<p>没有候选被接纳时，可以使用 <code class="docutils literal notranslate"><span class="pre">--base-only</span></code> 记录基线。保留所有失败和无效记录，报告实际覆盖的任务数。用最终评测反复选择配置会破坏独立性。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="training.html" class="btn btn-neutral float-left" title="6. 接入训练后端" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="autonomy.html" class="btn btn-neutral float-right" title="8. 自主等级与递归改进" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, TraceLite AI。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

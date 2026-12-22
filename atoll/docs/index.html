@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atoll 使用文档 &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/" />
+      <script src="static/jquery.js?v=5d32c60e"></script>
+      <script src="static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=d786bb5c"></script>
+      <script src="static/doctools.js?v=9bcbadda"></script>
+      <script src="static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="static/copybutton.js?v=f313ed75"></script>
+      <script src="static/translations.js?v=beaddf03"></script>
+      <script src="static/atoll.js"></script>
+    <script src="static/js/theme.js"></script>
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="1. 认识 Atoll" href="introduction.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="#" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="en" href="en/index.html">English</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. 认识 Atoll</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. 快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. 任务与数据划分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. 七环训练闭环</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. 从失败轨迹到训练样本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. 接入训练后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. 评测与泛化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. 自主等级与递归改进</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. 插件开发</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. 命令行速查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. 常见问题</a></li>
+</ul>
+
+  <div class="project-links">
+    <a href="../framework/">Atoll 项目主页</a>
+    <a href="../hub/">插件中心</a>
+    <a href="../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Atoll 使用文档</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/index.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="atoll">
+<h1>Atoll 使用文档<a class="headerlink" href="#atoll" title="Link to this heading"></a></h1>
+<p>Atoll 是一个递归自我改进实验框架。给定一组任务，它可以让一个模型设计训练方案，训练另一个模型，再用独立评测检验方案是否有效。</p>
+<p>初次使用可以从 <a class="reference internal" href="quickstart.html"><span class="doc">快速开始</span></a> 跑通一代模拟实验。要按名称查找配置和参数，请打开 <a class="reference external" href="https://tracelite.ai/atoll/hub/">插件中心</a> 。</p>
+<p><strong>目录</strong></p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. 认识 Atoll</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-part-1">1.1. 一个实验回答什么问题</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-part-2">1.2. 学生、科研模型与引擎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-part-3">1.3. 训练一代与改进科研模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#introduction-part-4">1.4. 从哪里开始</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. 快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#quickstart-part-1">2.1. 安装与检查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#harbor">2.2. 从 Harbor 导入任务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#quickstart-part-3">2.3. 跑通一代</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#quickstart-part-4">2.4. 检查产物</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. 任务与数据划分</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#harbor">3.1. Harbor 任务目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#datasets-part-2">3.2. 训练、留出与封存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#datasets-part-3">3.3. 选择适配器</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. 七环训练闭环</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="loop.html#gen-0">4.1. Gen 0 建立基线</a></li>
+<li class="toctree-l2"><a class="reference internal" href="loop.html#loop-part-2">4.2. 训练代的执行顺序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="loop.html#loop-part-3">4.3. 跟踪一条轨迹</a></li>
+<li class="toctree-l2"><a class="reference internal" href="loop.html#loop-part-4">4.4. 追溯决策</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. 从失败轨迹到训练样本</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="curation.html#curation-part-1">5.1. 一道题的四次尝试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="curation.html#curation-part-2">5.2. 全部尝试都失败时</a></li>
+<li class="toctree-l2"><a class="reference internal" href="curation.html#holmes">5.3. Holmes 的介入位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="curation.html#curation-part-4">5.4. 检查回放与重复样本</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. 接入训练后端</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="training.html#training-part-1">6.1. 选择训练器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="training.html#training-part-2">6.2. 连接外部脚本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="training.html#lora">6.3. 验证 LoRA 交接</a></li>
+<li class="toctree-l2"><a class="reference internal" href="training.html#training-part-4">6.4. 复用现有配置</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. 评测与泛化</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html#evaluation-part-1">7.1. 固定比较条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html#evaluation-part-2">7.2. 测量噪声与准入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html#evaluation-part-3">7.3. 长度预算对照</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html#evaluation-part-4">7.4. 最终封存评测</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. 自主等级与递归改进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="autonomy.html#l0-l3">8.1. L0 到 L3 的决策边界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autonomy.html#l4a">8.2. L4a 如何改进科研模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autonomy.html#autonomy-part-3">8.3. 如何验证进步</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autonomy.html#autonomy-part-4">8.4. 解读等级报告</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. 插件开发</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins.html#plugins-part-1">9.1. 查找接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins.html#plugins-part-2">9.2. 编写筛选器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins.html#plugins-part-3">9.3. 注册与验证</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. 命令行速查</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#cli-part-1">10.1. 发现命令与检查配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#cli-part-2">10.2. 运行与检查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#cli-part-3">10.3. 单步调试与评测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#cli-part-4">10.4. 科研实验命令</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. 常见问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#troubleshooting-part-1">11.1. 导入任务数为零</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#troubleshooting-part-2">11.2. 为什么分数变了，模型权重却没变</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#troubleshooting-part-3">11.3. 筛选后没有偏好对</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#l2-l0">11.4. 为什么设置了 L2 仍显示 L0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#troubleshooting-part-5">11.5. 找不到下一代或最终报告</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#troubleshooting-part-6">11.6. 打开源码返回 404</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="introduction.html" class="btn btn-neutral float-right" title="1. 认识 Atoll" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, TraceLite AI。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Keep the theme's two-column layout and type hierarchy in both languages. */
+.wy-side-nav-search .edition { color: #e6f3ff; margin: 0 0 .9rem; font-size: .92rem }
+.edition a { color: #fff; text-decoration: underline; text-underline-offset: .16em }
+.edition span + span { margin: 0 .35rem }
+.project-links { margin-top: 1.15rem; padding: .85rem 0; border-top: 1px solid #ffffff2a }
+.project-links a { display: block; font-size: .91rem; padding: .38rem 1.62rem; color: #d9d9d9 }
+.project-links a:hover { background: #4e4a4a; color: #fff }
+.wy-nav-content { min-height: 100vh }
+.wy-side-nav-search input[type=text] { font-size: .94rem; padding: 7px 13px }
+.wy-menu-vertical a { line-height: 1.48 }
+.wy-menu-vertical li button.toctree-expand { line-height: 1.5 }
+.rst-content p, .rst-content .section li, .rst-content section li { line-height: 1.7 }
+.rst-content p, .rst-content li, .rst-content h1 { overflow-wrap: anywhere }
+.rst-content code.literal { white-space: normal; overflow-wrap: anywhere }
+.rst-content div[class^=highlight] pre { font-size: .89rem; line-height: 1.6 }
+.rst-content .toctree-wrapper ul li a { line-height: 1.68 }
+.rst-content .toctree-wrapper li>ul { margin-top: 4px }
+.rst-content .toctree-wrapper ul li { margin-bottom: 0 }
+.rst-content .toctree-wrapper>ul>li { margin-bottom: 13px }
+.rst-content h1, .rst-content h2 { text-wrap: balance }
+.rst-content h1 { line-height: 1.35 }
+html:lang(zh) .rst-content h1, html:lang(zh) .rst-content h2 { letter-spacing: .006em }
+.rst-content section { scroll-margin-top: 14px }
+.rst-content .wy-table-responsive table td { white-space: normal; min-width: 110px }
+@media (max-width:768px) {
+ .rst-content section { scroll-margin-top: 62px }
+ .wy-nav-content { padding: 1.45rem 1.4rem }
+ .rst-content h1 { font-size: 1.6rem }
+ .rst-content h2 { font-size: 1.28rem }
+ .wy-side-nav-search input[type=text] { font-size: 1rem }
+}

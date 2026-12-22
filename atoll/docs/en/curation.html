@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. From failed attempts to training data &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/en/curation.html" />
+      <script src="../static/jquery.js?v=5d32c60e"></script>
+      <script src="../static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=01f34227"></script>
+      <script src="../static/doctools.js?v=9bcbadda"></script>
+      <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../static/copybutton.js?v=f313ed75"></script>
+      <script src="../static/atoll.js"></script>
+    <script src="../static/js/theme.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="6. Training backends" href="training.html" />
+    <link rel="prev" title="4. The seven-ring loop" href="loop.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="zh-CN" href="../curation.html">中文</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. Tasks and data splits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. The seven-ring loop</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. From failed attempts to training data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#four-attempts-at-one-question">5.1. Four attempts at one question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-every-attempt-fails">5.2. When every attempt fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-holmes-intervenes">5.3. Where Holmes intervenes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-replay-and-duplicates">5.4. Check replay and duplicates</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. Training backends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. Evaluation and generalization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. Autonomy and recursive improvement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. Plugin development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. Troubleshooting</a></li>
+</ul>
+
+  <div class="project-links">
+    <a href="../../framework/">Atoll home</a>
+    <a href="../../hub/">Plugin Hub</a>
+    <a href="../../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>From failed attempts to training data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/curation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="from-failed-attempts-to-training-data">
+<h1><span class="section-number">5. </span>From failed attempts to training data<a class="headerlink" href="#from-failed-attempts-to-training-data" title="Link to this heading"></a></h1>
+<section id="four-attempts-at-one-question">
+<span id="curation-part-1"></span><h2><span class="section-number">5.1. </span>Four attempts at one question<a class="headerlink" href="#four-attempts-at-one-question" title="Link to this heading"></a></h2>
+<p>Suppose four valid attempts share a prompt. The correct answers used 180 and 620 tokens, the wrong answers 220 and 900. Merge this configuration into a training YAML. Disable replay to isolate the current batch.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">curator</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">plugin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shortest_correct</span>
+<span class="w">    </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">max_per_task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">cross_gen_replay_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://tracelite.ai/atoll/hub/#/plugin/curator/shortest_correct">shortest_correct</a> sorts correct answers from shortest to longest and wrong answers in reverse. If all other checks pass, the 180-token answer becomes the supervised demonstration. The preference pair uses it as the chosen answer and the 900-token mistake as the rejected answer.</p>
+<p>This rule combines correctness and length preferences. Use the length study in <a class="reference internal" href="evaluation.html"><span class="doc">Evaluation and generalization</span></a> to check its effect on other tasks.</p>
+</section>
+<section id="when-every-attempt-fails">
+<span id="curation-part-2"></span><h2><span class="section-number">5.2. </span>When every attempt fails<a class="headerlink" href="#when-every-attempt-fails" title="Link to this heading"></a></h2>
+<p>Without a same-task positive, this curator cannot make that preference pair. The <a class="reference external" href="https://tracelite.ai/atoll/hub/#/plugin/runner/branch_repair_reroll">repair runner</a> first checks whether any valid attempt solved the task. It can append a bounded number of retries for unsolved training tasks.</p>
+</section>
+<section id="where-holmes-intervenes">
+<span id="curation-part-3"></span><h2><span class="section-number">5.3. </span>Where Holmes intervenes<a class="headerlink" href="#where-holmes-intervenes" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>config<span class="w"> </span>-c<span class="w"> </span>examples/holmes_attribution.yaml
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>The repair wrapper in R3 consults the training judge. <a class="reference external" href="https://tracelite.ai/atoll/hub/#/plugin/judge/holmes_attribution">Holmes</a> selects a question for an eligible failure and preserves its score.</p></li>
+<li><p>The proposed investigation and the diagnosed first error are recorded separately. Choosing a step to investigate does not establish that it caused the failure.</p></li>
+<li><p>The main loop scores the combined attempts. The <code class="docutils literal notranslate"><span class="pre">repair_dehint_step</span></code> curator removes extra feedback when building training examples to avoid teaching a dependency on hints unavailable at evaluation.</p></li>
+</ol>
+<p>The example uses <code class="docutils literal notranslate"><span class="pre">mock</span></code> and <code class="docutils literal notranslate"><span class="pre">noop</span></code> to exercise the interfaces. Evaluation explicitly uses <code class="docutils literal notranslate"><span class="pre">harbor_test</span></code> and <code class="docutils literal notranslate"><span class="pre">mock</span></code>. To isolate the value of a suggestion, compare retries with and without it under matched prefixes, states and remaining budgets.</p>
+</section>
+<section id="check-replay-and-duplicates">
+<span id="curation-part-4"></span><h2><span class="section-number">5.4. </span>Check replay and duplicates<a class="headerlink" href="#check-replay-and-duplicates" title="Link to this heading"></a></h2>
+<p>The dataset can contain positives from earlier generations. Separate fresh demonstrations, replayed examples and same-task pairs when measuring the contribution of new sampling. Inspect <code class="docutils literal notranslate"><span class="pre">cross_gen_pool.jsonl</span></code> at the experiment root and check each example's source generation and rollout ID.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="loop.html" class="btn btn-neutral float-left" title="4. The seven-ring loop" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="training.html" class="btn btn-neutral float-right" title="6. Training backends" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TraceLite AI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

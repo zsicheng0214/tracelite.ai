@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. 插件开发 &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/plugins.html" />
+      <script src="static/jquery.js?v=5d32c60e"></script>
+      <script src="static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=d786bb5c"></script>
+      <script src="static/doctools.js?v=9bcbadda"></script>
+      <script src="static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="static/copybutton.js?v=f313ed75"></script>
+      <script src="static/translations.js?v=beaddf03"></script>
+      <script src="static/atoll.js"></script>
+    <script src="static/js/theme.js"></script>
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="10. 命令行速查" href="cli.html" />
+    <link rel="prev" title="8. 自主等级与递归改进" href="autonomy.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="en" href="en/plugins.html">English</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. 认识 Atoll</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. 快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. 任务与数据划分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. 七环训练闭环</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. 从失败轨迹到训练样本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. 接入训练后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. 评测与泛化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. 自主等级与递归改进</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. 插件开发</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#plugins-part-1">9.1. 查找接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plugins-part-2">9.2. 编写筛选器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plugins-part-3">9.3. 注册与验证</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. 命令行速查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. 常见问题</a></li>
+</ul>
+
+  <div class="project-links">
+    <a href="../framework/">Atoll 项目主页</a>
+    <a href="../hub/">插件中心</a>
+    <a href="../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>插件开发</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/plugins.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="id1">
+<h1><span class="section-number">9. </span>插件开发<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="plugins-part-1">
+<span id="id2"></span><h2><span class="section-number">9.1. </span>查找接口<a class="headerlink" href="#plugins-part-1" title="Link to this heading"></a></h2>
+<p>当前版本有 41 个内置插件，分布在七个训练环节和基准接入、统计比较、运行引擎三类基础组件。<a class="reference external" href="https://tracelite.ai/atoll/hub/">插件中心</a> 提供参数、输入输出、测试入口与 YAML 片段。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>plugins<span class="w"> </span>--kind<span class="w"> </span>curator
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>plugins<span class="w"> </span>--json
+</pre></div>
+</div>
+<p>插件通过类型和注册名定位。先选接口，再确定实现。例如 R4 的类型是 <code class="docutils literal notranslate"><span class="pre">curator</span></code> ，可选实现包括 <code class="docutils literal notranslate"><span class="pre">pass_filter</span></code> 和 <code class="docutils literal notranslate"><span class="pre">shortest_correct</span></code> 。</p>
+</section>
+<section id="plugins-part-2">
+<span id="id4"></span><h2><span class="section-number">9.2. </span>编写筛选器<a class="headerlink" href="#plugins-part-2" title="Link to this heading"></a></h2>
+<p>把下面的示例存成 <code class="docutils literal notranslate"><span class="pre">local_curator.py</span></code> 。它先保留父类检查，再排除超过 40 个动作步骤的正例。这个条件限制步骤数，与限制生成 token 数含义不同。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">atoll</span><span class="w"> </span><span class="kn">import</span> <span class="n">register</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">atoll.rings.curators</span><span class="w"> </span><span class="kn">import</span> <span class="n">PassFilterCurator</span>
+
+
+<span class="nd">@register</span><span class="p">(</span><span class="s2">"curator"</span><span class="p">,</span> <span class="s2">"bounded_steps"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoundedSteps</span><span class="p">(</span><span class="n">PassFilterCurator</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"bounded_steps"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_accept_positive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rollout</span><span class="p">,</span> <span class="n">verdict</span><span class="p">,</span> <span class="n">plan</span><span class="p">):</span>
+        <span class="n">ok</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_accept_positive</span><span class="p">(</span><span class="n">rollout</span><span class="p">,</span> <span class="n">verdict</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ok</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">rollout</span><span class="o">.</span><span class="n">steps</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">40</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"step_limit"</span>
+        <span class="k">return</span> <span class="n">ok</span><span class="p">,</span> <span class="n">reason</span>
+</pre></div>
+</div>
+<p>这个示例覆盖当前版本的内部方法。升级后应重新核对签名并运行回归测试。</p>
+</section>
+<section id="plugins-part-3">
+<span id="id5"></span><h2><span class="section-number">9.3. </span>注册与验证<a class="headerlink" href="#plugins-part-3" title="Link to this heading"></a></h2>
+<p>在 <a class="reference internal" href="quickstart.html"><span class="doc">快速开始</span></a> 生成的 <code class="docutils literal notranslate"><span class="pre">first.yaml</span></code> 旁创建 <code class="docutils literal notranslate"><span class="pre">bounded.yaml</span></code> ，把插件文件也放到同一目录。<code class="docutils literal notranslate"><span class="pre">plugins</span></code> 中的文件路径相对声明它的配置文件解析。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">extends</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">first.yaml</span>
+<span class="nt">experiment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bounded_steps_demo</span>
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local_curator.py</span>
+<span class="nt">rings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">curator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bounded_steps</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>config<span class="w"> </span>-c<span class="w"> </span>bounded.yaml
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>plugins<span class="w"> </span>--kind<span class="w"> </span>curator<span class="w"> </span>-c<span class="w"> </span>bounded.yaml
+</pre></div>
+</div>
+<p>确认输出包含 <code class="docutils literal notranslate"><span class="pre">bounded_steps</span></code> 。再用固定的小批轨迹检查 40 步和 41 步的边界，以及原本不合格的样本是否仍被剔除。只有受信任的本地插件才应载入实验。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="autonomy.html" class="btn btn-neutral float-left" title="8. 自主等级与递归改进" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cli.html" class="btn btn-neutral float-right" title="10. 命令行速查" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, TraceLite AI。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

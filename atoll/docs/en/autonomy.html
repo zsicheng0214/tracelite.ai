@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Autonomy and recursive improvement &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/en/autonomy.html" />
+      <script src="../static/jquery.js?v=5d32c60e"></script>
+      <script src="../static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=01f34227"></script>
+      <script src="../static/doctools.js?v=9bcbadda"></script>
+      <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../static/copybutton.js?v=f313ed75"></script>
+      <script src="../static/atoll.js"></script>
+    <script src="../static/js/theme.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="9. Plugin development" href="plugins.html" />
+    <link rel="prev" title="7. Evaluation and generalization" href="evaluation.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="zh-CN" href="../autonomy.html">中文</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. Tasks and data splits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. The seven-ring loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. From failed attempts to training data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. Training backends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. Evaluation and generalization</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. Autonomy and recursive improvement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#decision-boundaries-from-l0-to-l3">8.1. Decision boundaries from L0 to L3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-l4a-trains-the-scientist">8.2. How L4a trains the scientist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-for-improvement">8.3. Test for improvement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interpret-a-level-report">8.4. Interpret a level report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. Plugin development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">11. Troubleshooting</a></li>
+</ul>
+
+  <div class="project-links">
+    <a href="../../framework/">Atoll home</a>
+    <a href="../../hub/">Plugin Hub</a>
+    <a href="../../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">8. </span>Autonomy and recursive improvement</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/autonomy.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="autonomy-and-recursive-improvement">
+<h1><span class="section-number">8. </span>Autonomy and recursive improvement<a class="headerlink" href="#autonomy-and-recursive-improvement" title="Link to this heading"></a></h1>
+<section id="decision-boundaries-from-l0-to-l3">
+<span id="autonomy-part-1"></span><h2><span class="section-number">8.1. </span>Decision boundaries from L0 to L3<a class="headerlink" href="#decision-boundaries-from-l0-to-l3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>L0</strong> executes a human-written process. Measure a fixed recipe here.</p></li>
+<li><p><strong>L1</strong> chooses data generation, selection and mixing. Compare with the human data recipe.</p></li>
+<li><p><strong>L2</strong> also chooses training settings, trainers and existing objectives. Compare with both a fixed recipe and random search.</p></li>
+<li><p><strong>L3</strong> can write and use a new training loss. Compare with the best L2 result.</p></li>
+</ul>
+<p>This fragment limits the scientist to data decisions. Also configure the <code class="docutils literal notranslate"><span class="pre">scientist</span></code> model and endpoint and supply a trainer for the student. The advisor plugin's name does not set the autonomy level.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">autonomy</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">max_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">L1</span>
+<span class="w">  </span><span class="nt">fixed_recipe</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">learning_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-4</span>
+<span class="w">    </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="nt">rings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">advisor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">level4_scientist</span>
+</pre></div>
+</div>
+<p>The default <code class="docutils literal notranslate"><span class="pre">autonomy.max_level</span></code> is L2. It bounds the available decisions. The actual level follows what the generation executed. Writing a new data filter still counts as L1.</p>
+</section>
+<section id="how-l4a-trains-the-scientist">
+<span id="autonomy-part-2"></span><h2><span class="section-number">8.2. </span>How L4a trains the scientist<a class="headerlink" href="#how-l4a-trains-the-scientist" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Practice.</strong> Compare proposals with a human recipe from matched starting points. Equal student checkpoints make the difference easier to interpret.</p></li>
+<li><p><strong>Select experience.</strong> Clear wins become demonstrations. Better and worse plans from the same start can form preference pairs. Exclude ambiguous, mentor-assisted or evaluation-related conversations.</p></li>
+<li><p><strong>Train the scientist.</strong> Update it from decision experience and give the checkpoint a distinct identity.</p></li>
+<li><p><strong>Examine.</strong> Old and new scientists guide fresh students. Their students' results determine whether the new scientist takes over.</p></li>
+</ol>
+<p>In L4a humans write the procedure for learning from experience. Use a separate evolution specification. The ordinary configuration does not accept <code class="docutils literal notranslate"><span class="pre">max_level:</span> <span class="pre">L4</span></code>.</p>
+</section>
+<section id="test-for-improvement">
+<span id="autonomy-part-3"></span><h2><span class="section-number">8.3. </span>Test for improvement<a class="headerlink" href="#test-for-improvement" title="Link to this heading"></a></h2>
+<p>These commands belong to distinct stages. The first runs multiple training jobs. Set up the models, training script, data and budget first. For the second, complete independent test runs and list their directories in the test YAML.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>evolve<span class="w"> </span>examples/levels/l4_evolve.yaml
+uv<span class="w"> </span>run<span class="w"> </span>atoll<span class="w"> </span>level-test<span class="w"> </span>examples/levels/l4_test.yaml
+</pre></div>
+</div>
+<p>Keep practice, examination and final test tasks separate. L4 checks two consecutive improvements across three versions. A single student's gain cannot establish recursive improvement.</p>
+</section>
+<section id="interpret-a-level-report">
+<span id="autonomy-part-4"></span><h2><span class="section-number">8.4. </span>Interpret a level report<a class="headerlink" href="#interpret-a-level-report" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">PASS</span></code> indicates comparable arms and a gain meeting the test criterion. <code class="docutils literal notranslate"><span class="pre">PASS_WITH_MENTOR</span></code> flags mentor availability. <code class="docutils literal notranslate"><span class="pre">NOT_SHOWN</span></code> means the evidence is insufficient. <code class="docutils literal notranslate"><span class="pre">INVALID</span></code> means a comparability check failed. Start with the stated reason.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="evaluation.html" class="btn btn-neutral float-left" title="7. Evaluation and generalization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="plugins.html" class="btn btn-neutral float-right" title="9. Plugin development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TraceLite AI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

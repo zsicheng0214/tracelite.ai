@@ -1,0 +1,20 @@
+{% extends "!layout.html" %}
+
+{% block sidebartitle %}
+  <a href="{{ pathto('index') }}" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v{{ release }}</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="{{ 'zh-CN' if english else 'en' }}" href="{{ '../' if english else 'en/' }}{{ pagename }}.html">{{ '中文' if english else 'English' }}</a>
+  </div>
+  {% include "searchbox.html" %}
+{% endblock %}
+
+{% block menu %}
+  {{ super() }}
+  <div class="project-links">
+    <a href="{{ project_path }}framework/">{{ 'Atoll home' if english else 'Atoll 项目主页' }}</a>
+    <a href="{{ project_path }}hub/">{{ 'Plugin Hub' if english else '插件中心' }}</a>
+    <a href="{{ project_path }}">Atoll Live</a>
+  </div>
+{% endblock %}

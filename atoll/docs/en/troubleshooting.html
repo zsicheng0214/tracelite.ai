@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. Troubleshooting &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/en/troubleshooting.html" />
+      <script src="../static/jquery.js?v=5d32c60e"></script>
+      <script src="../static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=01f34227"></script>
+      <script src="../static/doctools.js?v=9bcbadda"></script>
+      <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../static/copybutton.js?v=f313ed75"></script>
+      <script src="../static/atoll.js"></script>
+    <script src="../static/js/theme.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="10. CLI reference" href="cli.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="zh-CN" href="../troubleshooting.html">中文</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. Tasks and data splits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. The seven-ring loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. From failed attempts to training data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. Training backends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. Evaluation and generalization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. Autonomy and recursive improvement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. Plugin development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. CLI reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. Troubleshooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#no-tasks-imported">11.1. No tasks imported</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scores-changed-but-weights-did-not">11.2. Scores changed but weights did not</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#no-preference-pairs-after-curation">11.3. No preference pairs after curation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-cap-is-l2-but-the-report-says-l0">11.4. The cap is L2 but the report says L0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-next-generation-or-final-report-is-missing">11.5. The next generation or final report is missing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-source-link-returns-404">11.6. A source link returns 404</a></li>
+</ul>
+</li>
+</ul>
+
+  <div class="project-links">
+    <a href="../../framework/">Atoll home</a>
+    <a href="../../hub/">Plugin Hub</a>
+    <a href="../../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>Troubleshooting</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/troubleshooting.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="troubleshooting">
+<h1><span class="section-number">11. </span>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h1>
+<section id="no-tasks-imported">
+<span id="troubleshooting-part-1"></span><h2><span class="section-number">11.1. </span>No tasks imported<a class="headerlink" href="#no-tasks-imported" title="Link to this heading"></a></h2>
+<p>Pass the parent of the task collection to <code class="docutils literal notranslate"><span class="pre">import</span></code>. The adapter looks one or two levels down for <code class="docutils literal notranslate"><span class="pre">task.toml</span></code>. In mixed-depth layouts a shallow match prevents the deeper scan.</p>
+</section>
+<section id="scores-changed-but-weights-did-not">
+<span id="troubleshooting-part-2"></span><h2><span class="section-number">11.2. </span>Scores changed but weights did not<a class="headerlink" href="#scores-changed-but-weights-did-not" title="Link to this heading"></a></h2>
+<p>Check for a <code class="docutils literal notranslate"><span class="pre">noop</span></code> trainer or a <code class="docutils literal notranslate"><span class="pre">mock</span></code> runner. Also verify the checkpoint loaded at the evaluation endpoint. For live generation, measure repeat variability as described in <a class="reference internal" href="evaluation.html"><span class="doc">Evaluation and generalization</span></a>.</p>
+</section>
+<section id="no-preference-pairs-after-curation">
+<span id="troubleshooting-part-3"></span><h2><span class="section-number">11.3. </span>No preference pairs after curation<a class="headerlink" href="#no-preference-pairs-after-curation" title="Link to this heading"></a></h2>
+<p>Check that the verdicts match the attempt IDs. Look for eligible positive and negative completions on the same problem and inspect duplicates, filters and empty responses. Correct-only tasks can still yield demonstrations. For an unsolved task, inspect the <a class="reference external" href="https://tracelite.ai/atoll/hub/#/plugin/runner/branch_repair_reroll">repair workflow</a>.</p>
+</section>
+<section id="the-cap-is-l2-but-the-report-says-l0">
+<span id="troubleshooting-part-4"></span><h2><span class="section-number">11.4. </span>The cap is L2 but the report says L0<a class="headerlink" href="#the-cap-is-l2-but-the-report-says-l0" title="Link to this heading"></a></h2>
+<p>The cap limits permission. Check whether the advisor uses rules, whether the model committed a plan and whether its executed values differed from the human recipe. Without an effective choice, a score change cannot be attributed to model decision-making.</p>
+</section>
+<section id="the-next-generation-or-final-report-is-missing">
+<span id="troubleshooting-part-5"></span><h2><span class="section-number">11.5. </span>The next generation or final report is missing<a class="headerlink" href="#the-next-generation-or-final-report-is-missing" title="Link to this heading"></a></h2>
+<p>Inspect the preceding <code class="docutils literal notranslate"><span class="pre">gate_report.json</span></code> and <code class="docutils literal notranslate"><span class="pre">loop.stop_on_gate_fail</span></code>. The default policy can stop after a rejection. A final report also needs a reserved split and an explicit <code class="docutils literal notranslate"><span class="pre">final</span></code> run. Keep tasks used during development out of the sealed split.</p>
+</section>
+<section id="a-source-link-returns-404">
+<span id="troubleshooting-part-6"></span><h2><span class="section-number">11.6. </span>A source link returns 404<a class="headerlink" href="#a-source-link-returns-404" title="Link to this heading"></a></h2>
+<p>The Atoll repository requires GitHub access. Check your account and the selected revision. Explanations, parameters and YAML examples in these docs and the <a class="reference external" href="https://tracelite.ai/atoll/hub/">Plugin Hub</a> are available independently.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cli.html" class="btn btn-neutral float-left" title="10. CLI reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TraceLite AI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

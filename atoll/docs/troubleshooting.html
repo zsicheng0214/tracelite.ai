@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. 常见问题 &mdash; Atoll 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="static/atoll.css" />
+
+
+    <link rel="canonical" href="https://tracelite.ai/atoll/docs/troubleshooting.html" />
+      <script src="static/jquery.js?v=5d32c60e"></script>
+      <script src="static/sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="documentation_options.js?v=d786bb5c"></script>
+      <script src="static/doctools.js?v=9bcbadda"></script>
+      <script src="static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="static/copybutton.js?v=f313ed75"></script>
+      <script src="static/translations.js?v=beaddf03"></script>
+      <script src="static/atoll.js"></script>
+    <script src="static/js/theme.js"></script>
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="prev" title="10. 命令行速查" href="cli.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home"> Atoll</a>
+  <div class="edition">
+    <span>v0.1.0</span>
+    <span aria-hidden="true">·</span>
+    <a id="language" hreflang="en" href="en/troubleshooting.html">English</a>
+  </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. 认识 Atoll</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">2. 快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">3. 任务与数据划分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loop.html">4. 七环训练闭环</a></li>
+<li class="toctree-l1"><a class="reference internal" href="curation.html">5. 从失败轨迹到训练样本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">6. 接入训练后端</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">7. 评测与泛化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autonomy.html">8. 自主等级与递归改进</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">9. 插件开发</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">10. 命令行速查</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. 常见问题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting-part-1">11.1. 导入任务数为零</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting-part-2">11.2. 为什么分数变了，模型权重却没变</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting-part-3">11.3. 筛选后没有偏好对</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#l2-l0">11.4. 为什么设置了 L2 仍显示 L0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting-part-5">11.5. 找不到下一代或最终报告</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting-part-6">11.6. 打开源码返回 404</a></li>
+</ul>
+</li>
+</ul>
+
+  <div class="project-links">
+    <a href="../framework/">Atoll 项目主页</a>
+    <a href="../hub/">插件中心</a>
+    <a href="../">Atoll Live</a>
+  </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Atoll</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>常见问题</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="sources/troubleshooting.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="id1">
+<h1><span class="section-number">11. </span>常见问题<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="troubleshooting-part-1">
+<span id="id2"></span><h2><span class="section-number">11.1. </span>导入任务数为零<a class="headerlink" href="#troubleshooting-part-1" title="Link to this heading"></a></h2>
+<p>检查传给 <code class="docutils literal notranslate"><span class="pre">import</span></code> 的路径是否为任务集合的上级目录。适配器在一层或两层子目录中寻找 <code class="docutils literal notranslate"><span class="pre">task.toml</span></code> 。如果同一目录树混合了不同深度，浅层匹配会使更深的任务不被扫描。</p>
+</section>
+<section id="troubleshooting-part-2">
+<span id="id3"></span><h2><span class="section-number">11.2. </span>为什么分数变了，模型权重却没变<a class="headerlink" href="#troubleshooting-part-2" title="Link to this heading"></a></h2>
+<p>查看 <code class="docutils literal notranslate"><span class="pre">rings.trainer</span></code> 是否为 <code class="docutils literal notranslate"><span class="pre">noop</span></code> 、运行器是否为 <code class="docutils literal notranslate"><span class="pre">mock</span></code> 。也要检查评测端点实际加载的检查点。若使用真实生成，比较重复评测的波动，见 <a class="reference internal" href="evaluation.html"><span class="doc">评测与泛化</span></a> 。</p>
+</section>
+<section id="troubleshooting-part-3">
+<span id="id4"></span><h2><span class="section-number">11.3. </span>筛选后没有偏好对<a class="headerlink" href="#troubleshooting-part-3" title="Link to this heading"></a></h2>
+<p>抽一题核对 <code class="docutils literal notranslate"><span class="pre">rollout_id</span></code> 与判分记录。确认存在同题可用的正例和负例，回答没有被去重、过滤或清空。只有正确答案时仍可能产生监督示范。全错时可调查 <a class="reference external" href="https://tracelite.ai/atoll/hub/#/plugin/runner/branch_repair_reroll">修复流程</a> 。</p>
+</section>
+<section id="l2-l0">
+<span id="troubleshooting-part-4"></span><h2><span class="section-number">11.4. </span>为什么设置了 L2 仍显示 L0<a class="headerlink" href="#l2-l0" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">max_level</span></code> 是权限上限。检查顾问是否由规则驱动、模型是否提交了方案，以及实际执行的值是否与人工配方相同。如果模型没有做出有效选择，不能把这一代的涨分记作自主决策的收益。</p>
+</section>
+<section id="troubleshooting-part-5">
+<span id="id6"></span><h2><span class="section-number">11.5. </span>找不到下一代或最终报告<a class="headerlink" href="#troubleshooting-part-5" title="Link to this heading"></a></h2>
+<p>先看上一代的 <code class="docutils literal notranslate"><span class="pre">gate_report.json</span></code> 和 <code class="docutils literal notranslate"><span class="pre">loop.stop_on_gate_fail</span></code> 。默认策略可能在准入失败时停止。最终报告还需要预留封存任务并显式运行 <code class="docutils literal notranslate"><span class="pre">final</span></code> 。不要为了补结果把开发中用过的题目重新标成封存集。</p>
+</section>
+<section id="troubleshooting-part-6">
+<span id="id7"></span><h2><span class="section-number">11.6. </span>打开源码返回 404<a class="headerlink" href="#troubleshooting-part-6" title="Link to this heading"></a></h2>
+<p>Atoll 源码仓库需要 GitHub 权限。确认当前账号有访问权且提交版本正确。公开文档和 <a class="reference external" href="https://tracelite.ai/atoll/hub/">插件中心</a> 中的说明、参数及 YAML 示例可以独立阅读。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cli.html" class="btn btn-neutral float-left" title="10. 命令行速查" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, TraceLite AI。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

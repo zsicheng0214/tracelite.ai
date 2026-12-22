@@ -157,6 +157,10 @@ function theme() {
 }
 function render() {
   root.lang = lang ? 'en' : 'zh-CN';
+  all('[data-manual]').forEach(el => {
+    const file = el.dataset.manual || (offline ? 'index.html' : '');
+    el.href = '../docs/' + (lang ? 'en/' : '') + file;
+  });
   document.title = 'Atoll · ' + L('递归自我改进实验框架','Recursive self-improvement');
   all('[data-en]').forEach(el => {el.textContent = lang ? el.dataset.en : el.dataset.zh;});
   by('lang').setAttribute('aria-label', L('Switch to English','切换为中文'));

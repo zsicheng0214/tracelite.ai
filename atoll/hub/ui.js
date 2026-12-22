@@ -75,15 +75,16 @@ function art(){
  <path transform="translate(218 156)" d="${tile}" fill="#337ad2" filter="url(#blur)" opacity=".18"/>
  ${stack}${nodes}</svg>`;
 }
+const manual=()=>'../docs/'+(lang?'en/':'')+(location.protocol==='file:'?'index.html':'');
 function header(){
- const top=[['start','文档','Docs'],['hub','插件中心','Plugins'],['recipes','配置示例','Recipes'],['architecture','训练流程','Workflow']];
+ const top=[['manual','文档','Docs'],['hub','插件中心','Plugins'],['recipes','配置示例','Recipes'],['architecture','训练流程','Workflow']];
  const sel=['plugin','hub','category'].includes(page)?'hub':['recipes','architecture'].includes(page)?page:'start';
  const opts=DB.sha.map((id,i)=>`<option value="${i}" ${i===version?'selected':''}>${i===0?'main · ':''}${id.slice(0,7)} · ${all.filter(k=>DB.entries[k].line[i]).length} ${L('个插件','plugins')}</option>`).join('');
  by('bar').innerHTML=`<div class="topline">
   ${button('burger',L('菜单','Menu'),'id="burger" aria-controls="side" aria-expanded="false"')}
   <a class="brand" href="${home}" aria-label="${L('Atoll 项目主页','Atoll home')}">${logo}Atoll<span>Docs</span></a>
   <label class="version">${version?DB.sha[version].slice(0,7):'main'}${ic('down',14)}<select id="version" aria-label="${L('代码版本','Source snapshot')}">${opts}</select></label>
-  <nav>${top.map(([k,cn,en])=>`<a href="${href(k)}" ${k===sel?'aria-current="page"':''}>${L(cn,en)}</a>`).join('')}</nav>
+  <nav>${top.map(([k,cn,en])=>`<a href="${k==='manual'?manual():href(k)}" ${k===sel?'aria-current="page"':''}>${L(cn,en)}</a>`).join('')}</nav>
   <div class="actions">${button('search',L('搜索','Search'),'data-search','','square headerSearch'+(page==='hub'||page==='category'?' subdued':''))}
   ${ext('https://github.com/TraceLite-AI',ic('gh',21)+'<span>GitHub</span>','gh')}<i></i>
   ${button('globe',L('Switch to English','切换为中文'),'id="lang"',L('EN','中'),'locale')}
@@ -96,7 +97,7 @@ function sidebar(){
  const block=(cn,en,html)=>`<section><h2>${L(cn,en)}</h2>${html}</section>`;
  const guides=list=>list.map(k=>item(k,guideTitles[k][lang],guideTitles[k][2])).join('');
  const category=k=>item(k,label(k),kinds[k][2],'category/'+k,keys(k).length);
- by('side').innerHTML=`<div class="sideInner">${block('开始使用','Get started',guides(['start','architecture','levels']))}
+ by('side').innerHTML=`<div class="sideInner">${block('开始使用','Get started',`<a href="${manual()}">${ic('book',18)}<span>${L('使用文档','Documentation')}</span></a>`+guides(['start','architecture','levels']))}
  ${block('训练插件','Training plugins',item('hub',L('全部插件','All plugins'),'grid','hub',total())+rings.map(category).join(''))}
  ${block('基础组件','Infrastructure',groups.slice(7).map(category).join(''))}
  ${block('开发指南','Guides',guides(version?['recipes','custom','help']:['recipes','caps','custom','help']))}
