@@ -4,7 +4,7 @@ const by = id => document.getElementById(id);
 const all = query => [...document.querySelectorAll(query)];
 const root = document.documentElement;
 const offline = location.protocol === 'file:';
-const docsPath = offline ? './docs/index.html' : './docs/';
+const docsPath = offline ? '../hub/index.html' : '../hub/';
 const prefs = 'atoll.docs.';
 function read(key) {
   try { return JSON.parse(localStorage.getItem(prefs + key)); } catch { return null; }
@@ -22,8 +22,8 @@ all('[data-icon]').forEach(el => {
   el.innerHTML = k === 'logo' ? logo : ic(k, k === 'gh' ? 21 : 19);
 });
 all('[data-en]').forEach(el => { el.dataset.zh = el.textContent; });
-if (offline) all('a[href^="./docs/"]').forEach(el => {
-  el.setAttribute('href', el.getAttribute('href').replace('./docs/',docsPath));
+if (offline) all('a[href^="../hub/"]').forEach(el => {
+  el.setAttribute('href', el.getAttribute('href').replace('../hub/',docsPath));
 });
 
 // Ring numbers are interface IDs. Data passes through the runner before scoring.

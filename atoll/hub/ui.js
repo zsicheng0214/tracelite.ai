@@ -1,5 +1,5 @@
 'use strict';
-const home=location.protocol==='file:'?'../index.html':'../';
+const home=location.protocol==='file:'?'../framework/index.html':'../framework/';
 const by=id=>document.getElementById(id);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 function get(k,v){try{return JSON.parse(localStorage.getItem('atoll.docs.'+k))??v}catch{return v}}
