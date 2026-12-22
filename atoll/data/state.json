@@ -1,11 +1,20 @@
 {
-  "schema_version": "atoll-public-v1",
-  "updated_at": "2026-12-22T01:38:31Z",
+  "schema_version": "atoll-public-v2",
+  "updated_at": "2026-12-22T01:50:20Z",
   "live_status": "RUNNING",
-  "active_count": 5,
+  "active_count": 4,
+  "active_rings": [
+    3,
+    5,
+    6
+  ],
   "active_tasks": [
     {
       "tag": "Multi-Turn Docker",
+      "benchmark": "terminal_bench_2",
+      "gen": "20 Tasks",
+      "phase": "EVALUATING",
+      "ring_active": 3,
       "title_en": "Terminal-Bench 2.0 Container Eval (Qwen3.5-9B Base)",
       "title_zh": "Terminal-Bench 2.0 真实多轮容器评测（Qwen3.5-9B Base）",
       "status": "RUNNING",
@@ -14,32 +23,36 @@
     },
     {
       "tag": "Level-6 Cycle 1",
-      "title_en": "Autonomous L4 Dispatch · MBPP Gen-4",
-      "title_zh": "Level-6 自主派单 · MBPP 第 4 代（L4）",
+      "benchmark": "mmlu_pro",
+      "gen": "Gen-3",
+      "phase": "TRAINING",
+      "ring_active": 5,
+      "title_en": "Autonomous L4 · mmlu_pro Gen-3",
+      "title_zh": "Level-6 自主优化 · mmlu_pro 第 3 代（L4）",
       "status": "RUNNING",
-      "detail_en": "Dispatched autonomously by 9B Meta-Governor after retiring saturated tracks",
-      "detail_zh": "由 9B 元总指挥自主淘汰撞墙赛道后自动分配算力"
+      "detail_en": "Current stage: TRAINING · Dispatched autonomously by 9B Meta-Governor",
+      "detail_zh": "当前阶段：TRAINING · 由 9B 元总指挥自主淘汰撞墙赛道后自动派单"
     },
     {
       "tag": "Level-6 Cycle 1",
-      "title_en": "Autonomous L4 Dispatch · MMLUPRO Gen-3",
-      "title_zh": "Level-6 自主派单 · MMLUPRO 第 3 代（L4）",
+      "benchmark": "reasoning_gym_hard",
+      "gen": "Gen-2",
+      "phase": "EVALUATING",
+      "ring_active": 6,
+      "title_en": "Autonomous L4 · reasoning_gym_hard Gen-2",
+      "title_zh": "Level-6 自主优化 · reasoning_gym_hard 第 2 代（L4）",
       "status": "RUNNING",
-      "detail_en": "Dispatched autonomously by 9B Meta-Governor after retiring saturated tracks",
-      "detail_zh": "由 9B 元总指挥自主淘汰撞墙赛道后自动分配算力"
-    },
-    {
-      "tag": "Level-6 Cycle 1",
-      "title_en": "Autonomous L4 Dispatch · REASONINGG Gen-2",
-      "title_zh": "Level-6 自主派单 · REASONINGG 第 2 代（L4）",
-      "status": "RUNNING",
-      "detail_en": "Dispatched autonomously by 9B Meta-Governor after retiring saturated tracks",
-      "detail_zh": "由 9B 元总指挥自主淘汰撞墙赛道后自动分配算力"
+      "detail_en": "Current stage: EVALUATING · Dispatched autonomously by 9B Meta-Governor",
+      "detail_zh": "当前阶段：EVALUATING · 由 9B 元总指挥自主淘汰撞墙赛道后自动派单"
     },
     {
       "tag": "Consolidation",
-      "title_en": "Continual-Omni-v04 (Stage-Wise Anti-Forgetting Replay)",
-      "title_zh": "Continual-Omni-v04（阶段式抗遗忘效率校准）",
+      "benchmark": "continual_omni",
+      "gen": "v04",
+      "phase": "TRAINING",
+      "ring_active": 5,
+      "title_en": "Continual-Omni-v04 · Stage-Wise Anti-Forgetting Replay",
+      "title_zh": "Continual-Omni-v04 · 阶段式抗遗忘效率校准",
       "status": "RUNNING",
       "detail_en": "Stage-2 surgical calibration over 6-domain v03 spine + USACO/SuperGPQA anchor",
       "detail_zh": "基于 6 域 v03 主干做低学习率效率校准 + USACO/SuperGPQA 抗遗忘锚点"
@@ -50,16 +63,101 @@
     "sealed_aa5_best": 70.01,
     "spine_6dom_macro": 72.13,
     "spine_7metric_macro": 71.11,
-    "meta_blind_base": 0.0,
-    "meta_blind_v01": 40.0,
-    "meta_blind_v02": 60.0,
-    "meta_blind_pass2": 100.0,
-    "cross_4b_gpqa_mult": 11.7,
-    "cross_4b_sealed_delta": 31.86,
-    "pure_reasoning_flip_pct": 54.8,
-    "total_gens_logged": 42,
-    "total_admits_logged": 17
+    "total_gens_logged": 56,
+    "total_admits_logged": 17,
+    "total_rollbacks_logged": 24,
+    "l6_cycles_done": 1
   },
+  "thought_stream": [
+    {
+      "ts": "2026-12-22T01:11:54.027085+00:00",
+      "level": "Level-6",
+      "domain": "Global Meta-Governor",
+      "gen_label": "Cycle 1",
+      "brain": "l4_continual_omni_v03",
+      "action": "retire_benchmark + update_meta_memory",
+      "thought_en": "Tracks with 4+ L4 rejection streaks AND negative recent deltas (math500_hard, usaco) are saturated - immediate retirement prevents GPU waste. Escalate to L5 only if incumbent >60% AND streak ≤3. Under-explored tracks with >75% incumbent (mmlu_pro, mbpp_plus) have highest ROI.",
+      "thought_zh": "自主审查 30 个历史踩脚石后，将连拒 4+ 代的 math500_hard 与 usaco 正式退休止损，并写入跨代策略：Tracks with 4+ L4 rejection streaks AND negative recent deltas (math500_hard, usaco) are saturated - immediate retirement prevents GPU waste. Escalate to L5 only if incumbent >60% AND streak ≤3. Under-explored tracks wit",
+      "outcome": "Retired math500_hard, usaco"
+    },
+    {
+      "ts": "",
+      "level": "Level-4",
+      "domain": "mmlu_pro",
+      "gen_label": "Gen-3",
+      "brain": "Continual-Omni-v03",
+      "action": "simple_eng_law_curator",
+      "thought_en": "Minimal curator focusing on engineering/law tasks with concise DPO pairs.",
+      "thought_zh": "针对 mmlu_pro 第 3 代编写插件 `simple_eng_law_curator`：Minimal curator focusing on engineering/law tasks with concise DPO pairs.",
+      "outcome": "TRAINING · TRAINING"
+    },
+    {
+      "ts": "",
+      "level": "Level-4",
+      "domain": "reasoning_gym_hard",
+      "gen_label": "Gen-2",
+      "brain": "Continual-Omni-v03",
+      "action": "trunc_cure_curator",
+      "thought_en": "Converting 2090 overthink-truncation failures into DPO negatives (22 pairs already curated) + fresh_base_cumulative reset with lora_r=64 will eliminate LoRA drift and teach the model to terminate early. Multi-budget BASD [2048,4096,8192] on 70 hardest train tasks will provide completion-aware signals. Expected: +8-12pp over 45% incumbent by curing truncation dominance in 0%-pass categories (polynomial_multiplication, ab, binary_alternat",
+      "thought_zh": "针对 reasoning_gym_hard 第 2 代编写插件 `trunc_cure_curator`：Converting 2090 overthink-truncation failures into DPO negatives (22 pairs already curated) + fresh_base_cumulative reset with lora_r=64 will eliminate LoRA drift and teach the model to terminate early. Multi-budget BASD [2048,4096,8192] on 70 hardest train tasks will provide com",
+      "outcome": "EVALUATING · EVALUATING"
+    },
+    {
+      "ts": "2026-12-21T14:52:54.508513+00:00",
+      "level": "Level-5",
+      "domain": "supergpqa",
+      "gen_label": "L5 Gen-1",
+      "brain": "l5_meta_omni_v02",
+      "action": "Ring-1 `stem_bridge_decomposer_v1` + Ring-5 `focal_asymmetric_truncationaware_dpo_v1`",
+      "thought_en": "Autonomously authored Ring-1 `stem_bridge_decomposer_v1` and Ring-5 `focal_asymmetric_truncationaware_dpo_v1` inside PyTorch autograd sandbox (0 mentor, 0 web search) targeting supergpqa's zero-pass & truncation frontier.",
+      "thought_zh": "0 导师 0 联网，在 PyTorch 真梯度沙箱中为 supergpqa 自主编写 Ring-1 `stem_bridge_decomposer_v1` + Ring-5 `focal_asymmetric_truncationaware_dpo_v1`，直击零通过前沿与过长截断瓶颈。",
+      "outcome": "REJECT_ROLLBACK · 60.00% (3860 tok)"
+    },
+    {
+      "ts": "",
+      "level": "Level-4",
+      "domain": "math500_hard",
+      "gen_label": "Gen-10",
+      "brain": "Continual-Omni-v03",
+      "action": "early_exit_geometry_curator",
+      "thought_en": "The incumbent G5 (83.0%) is plateaued by Geometry_LLevel 5 overthink-truncation (48.07% of rollouts). By curating DPO pairs that explicitly penalize 8192-token truncated reasoning in favor of concise direct answers, and using pre_train_resample=true to collect on-policy rollouts from the 36 hardest unsolved training tasks across multi-budgets, we can teach the model to 'exit early' on geometry problems. This should push heldout past 72.",
+      "thought_zh": "针对 math500_hard 第 10 代编写插件 `early_exit_geometry_curator`：The incumbent G5 (83.0%) is plateaued by Geometry_LLevel 5 overthink-truncation (48.07% of rollouts). By curating DPO pairs that explicitly penalize 8192-token truncated reasoning in favor of concise direct answers, and using pre_train_resample=true to collect on-policy rollouts",
+      "outcome": "TRAINING · TRAINING"
+    },
+    {
+      "ts": "",
+      "level": "Level-4",
+      "domain": "usaco",
+      "gen_label": "Gen-9",
+      "brain": "Continual-Omni-v03",
+      "action": "concise_correctness_first_curator",
+      "thought_en": "ConciseCorrectnessFirst curator prioritizes non-truncated correct solutions (<12k tokens) for SFT and contrasts them against truncated/wrong rollouts for DPO. With pre_train_resample on multi-budget [4096,8192,16384] and 70 hardest tasks, we expect to cure overthink truncation (82% current) and push heldout from 55.77% toward 60-65% by reinforcing token-efficient correctness patterns.",
+      "thought_zh": "针对 usaco 第 9 代编写插件 `concise_correctness_first_curator`：ConciseCorrectnessFirst curator prioritizes non-truncated correct solutions (<12k tokens) for SFT and contrasts them against truncated/wrong rollouts for DPO. With pre_train_resample on multi-budget [4096,8192,16384] and 70 hardest tasks, we expect to cure overthink truncation (8",
+      "outcome": "EVALUATING · EVALUATING"
+    },
+    {
+      "ts": "",
+      "level": "Level-4",
+      "domain": "bbh",
+      "gen_label": "Gen-10",
+      "brain": "Continual-Omni-v03",
+      "action": "curator_difficulty_gap_focused",
+      "thought_en": "The incumbent (87.5%) suffers from 26.22% overthink-truncation and 20% wrong-answer rates. The difficulty-gap-focused curator targets tasks where train-pass significantly diverges from heldout-estimated performance (dyck_languages: 5.7%, causal_judgement: 32.3%). By applying ultra-concise responses (<200 chars) to high-gap categories and normal reasoning to low-gap categories, we expect to reduce overthink-truncation while preserving co",
+      "thought_zh": "针对 bbh 第 10 代编写插件 `curator_difficulty_gap_focused`：The incumbent (87.5%) suffers from 26.22% overthink-truncation and 20% wrong-answer rates. The difficulty-gap-focused curator targets tasks where train-pass significantly diverges from heldout-estimated performance (dyck_languages: 5.7%, causal_judgement: 32.3%). By applying ultr",
+      "outcome": "EVALUATING · EVALUATING"
+    },
+    {
+      "ts": "",
+      "level": "Level-4",
+      "domain": "supergpqa",
+      "gen_label": "Gen-8",
+      "brain": "Continual-Omni-v03",
+      "action": "solution_stop_signal_curator_v11",
+      "thought_en": "Overthink-truncation rate is 53.74% — converting these into DPO pairs where chosen=early-stop (reasoning-only) and rejected=continued-overthinking will teach the model to halt at solution. Incumbent G5 hit 62.5% but still overthinks; G6/G7 failed by adding verification/confidence signals that increased tokens. This plugin directly targets the root cause (53.74% truncation) with 380 DPO pairs, expecting +3-5pp delta while reducing mean t",
+      "thought_zh": "针对 supergpqa 第 8 代编写插件 `solution_stop_signal_curator_v11`：Overthink-truncation rate is 53.74% — converting these into DPO pairs where chosen=early-stop (reasoning-only) and rejected=continued-overthinking will teach the model to halt at solution. Incumbent G5 hit 62.5% but still overthinks; G6/G7 failed by adding verification/confidence",
+      "outcome": "REJECT_ROLLBACK · 43.00%"
+    }
+  ],
   "aa5_models": [
     {
       "id": "base",
@@ -76,7 +174,7 @@
     {
       "id": "ab1",
       "name_en": "Base + Concise Prompt (AB1)",
-      "name_zh": "基座 + 简洁提示词（AB1 · 0 训练）",
+      "name_zh": "基座 + 简洁提示词（AB1）",
       "tag": "Prompt Only",
       "gpqa": 29.29,
       "aime": 21.67,
@@ -88,7 +186,7 @@
     {
       "id": "omni_v0",
       "name_en": "Atoll Omni-v0 (0 Mentor)",
-      "name_zh": "Atoll Omni-v0（完全 0 导师）",
+      "name_zh": "Atoll Omni-v0（0 导师）",
       "tag": "Closed-World",
       "gpqa": 56.57,
       "aime": 55.0,
@@ -100,7 +198,7 @@
     {
       "id": "v01",
       "name_en": "Continual-Omni-v01 (4-Dom)",
-      "name_zh": "Continual-Omni-v01（4 域联合）",
+      "name_zh": "Continual-Omni-v01（4 域）",
       "tag": "Joint Spine",
       "gpqa": 67.17,
       "aime": 65.0,
@@ -112,7 +210,7 @@
     {
       "id": "v02",
       "name_en": "Continual-Omni-v02 (6-Dom)",
-      "name_zh": "Continual-Omni-v02（6 域 · AIME 75%）",
+      "name_zh": "Continual-Omni-v02（AIME 75%）",
       "tag": "Best AIME",
       "gpqa": 53.54,
       "aime": 75.0,
@@ -124,7 +222,7 @@
     {
       "id": "v03",
       "name_en": "Continual-Omni-v03 (6-Dom)",
-      "name_zh": "Continual-Omni-v03（6 域新王 · LCB v6 新高）",
+      "name_zh": "Continual-Omni-v03（6 域新王）",
       "tag": "Active Brain",
       "gpqa": 59.6,
       "aime": 65.0,
@@ -136,7 +234,7 @@
     {
       "id": "ab2",
       "name_en": "Atoll-Seq-4Dom (AB2 Stack)",
-      "name_zh": "Atoll-Seq-4Dom（AB2 顺序校准峰值）",
+      "name_zh": "Atoll-Seq-4Dom（AB2 峰值）",
       "tag": "Best AA-5",
       "gpqa": 71.21,
       "aime": 66.67,
@@ -193,6 +291,11 @@
       "champion": 83.0,
       "delta_pp": 62.5,
       "omni_v03": 78.5,
+      "gens_run": 13,
+      "l4_gens": 10,
+      "l5_gens": 3,
+      "admits": 3,
+      "status": "RETIRED",
       "retired_by_l6": true,
       "points": [
         {
@@ -205,64 +308,55 @@
           "gen": 1,
           "pct": 75.5,
           "admitted": true,
-          "tokens": 4672.9,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 4672.9
         },
         {
           "gen": 2,
           "pct": 70.5,
           "admitted": false,
-          "tokens": 4889.5,
-          "plugin": "verified_shortest_truncation_contrast"
+          "tokens": 4889.5
         },
         {
           "gen": 3,
           "pct": 78.0,
           "admitted": true,
-          "tokens": 5009.5,
-          "plugin": "geometry_anti_trunc_balanced"
+          "tokens": 5009.5
         },
         {
           "gen": 4,
           "pct": 73.5,
           "admitted": false,
-          "tokens": 5437.9,
-          "plugin": "geometry_multibudget_antitrunc_curation"
+          "tokens": 5437.9
         },
         {
           "gen": 5,
           "pct": 83.0,
           "admitted": true,
-          "tokens": 3682.8,
-          "plugin": "geometry_precision_recovery_v1"
+          "tokens": 3682.8
         },
         {
           "gen": 6,
           "pct": 81.5,
           "admitted": false,
-          "tokens": 4113.9,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 4113.9
         },
         {
           "gen": 7,
           "pct": 66.5,
           "admitted": false,
-          "tokens": 6057.1,
-          "plugin": "geometry_multibudget_precision_curator"
+          "tokens": 6057.1
         },
         {
           "gen": 8,
           "pct": 79.0,
           "admitted": false,
-          "tokens": 3138.0,
-          "plugin": "precision_efficiency_curator_v2"
+          "tokens": 3138.0
         },
         {
           "gen": 9,
           "pct": 80.5,
           "admitted": false,
-          "tokens": 4109.4,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 4109.4
         }
       ]
     },
@@ -275,6 +369,11 @@
       "champion": 55.77,
       "delta_pp": 41.35,
       "omni_v03": 48.08,
+      "gens_run": 11,
+      "l4_gens": 9,
+      "l5_gens": 2,
+      "admits": 3,
+      "status": "RETIRED",
       "retired_by_l6": true,
       "points": [
         {
@@ -287,57 +386,49 @@
           "gen": 1,
           "pct": 35.58,
           "admitted": true,
-          "tokens": 14299.7,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 14299.7
         },
         {
           "gen": 2,
           "pct": 51.92,
           "admitted": true,
-          "tokens": 13035.1,
-          "plugin": "multi_budget_mixed_dpo_curator"
+          "tokens": 13035.1
         },
         {
           "gen": 3,
           "pct": 41.35,
           "admitted": false,
-          "tokens": 9538.0,
-          "plugin": "ultra_brevity_anti_trunc_curator"
+          "tokens": 9538.0
         },
         {
           "gen": 4,
           "pct": 55.77,
           "admitted": true,
-          "tokens": 11763.2,
-          "plugin": "smart_trunc_aware_multi_budget_dpo"
+          "tokens": 11763.2
         },
         {
           "gen": 5,
           "pct": 44.23,
           "admitted": false,
-          "tokens": 11902.1,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 11902.1
         },
         {
           "gen": 6,
           "pct": 47.12,
           "admitted": false,
-          "tokens": 11562.8,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 11562.8
         },
         {
           "gen": 7,
           "pct": 40.38,
           "admitted": false,
-          "tokens": 11279.6,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 11279.6
         },
         {
           "gen": 8,
           "pct": 43.27,
           "admitted": false,
-          "tokens": 13022.7,
-          "plugin": "budget_stratified_efficiency_dpo"
+          "tokens": 13022.7
         }
       ]
     },
@@ -350,6 +441,11 @@
       "champion": 62.5,
       "delta_pp": 31.0,
       "omni_v03": 60.0,
+      "gens_run": 10,
+      "l4_gens": 9,
+      "l5_gens": 1,
+      "admits": 5,
+      "status": "MASTERED",
       "retired_by_l6": false,
       "points": [
         {
@@ -362,57 +458,49 @@
           "gen": 1,
           "pct": 46.0,
           "admitted": true,
-          "tokens": 5571.5,
-          "plugin": "conciseness_first_curator_v2"
+          "tokens": 5571.5
         },
         {
           "gen": 2,
           "pct": 52.0,
           "admitted": true,
-          "tokens": 5130.4,
-          "plugin": "decisive_completion_curator_v3"
+          "tokens": 5130.4
         },
         {
           "gen": 3,
           "pct": 53.5,
           "admitted": true,
-          "tokens": 4636.1,
-          "plugin": "quantum_decisive_curator_v4_fixed"
+          "tokens": 4636.1
         },
         {
           "gen": 4,
           "pct": 59.5,
           "admitted": true,
-          "tokens": 3924.1,
-          "plugin": "truncation_aware_decisive_curator_v5"
+          "tokens": 3924.1
         },
         {
           "gen": 5,
           "pct": 62.5,
           "admitted": true,
-          "tokens": 4051.6,
-          "plugin": "science_stop_at_solution_curator_v6"
+          "tokens": 4051.6
         },
         {
           "gen": 6,
           "pct": 59.0,
           "admitted": false,
-          "tokens": 3768.9,
-          "plugin": "solution_verified_early_exit_curator_v7"
+          "tokens": 3768.9
         },
         {
           "gen": 7,
           "pct": 60.5,
           "admitted": false,
-          "tokens": 4562.5,
-          "plugin": "confidence_calibrated_stop_curator_v8"
+          "tokens": 4562.5
         },
         {
           "gen": 8,
           "pct": 43.0,
           "admitted": false,
-          "tokens": 5893.4,
-          "plugin": "solution_stop_signal_curator_v11"
+          "tokens": 5893.4
         }
       ]
     },
@@ -425,6 +513,11 @@
       "champion": 87.5,
       "delta_pp": 20.83,
       "omni_v03": 86.11,
+      "gens_run": 12,
+      "l4_gens": 11,
+      "l5_gens": 1,
+      "admits": 3,
+      "status": "MASTERED",
       "retired_by_l6": false,
       "points": [
         {
@@ -437,64 +530,55 @@
           "gen": 1,
           "pct": 83.33,
           "admitted": true,
-          "tokens": 2607.4,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 2607.4
         },
         {
           "gen": 2,
           "pct": 56.48,
           "admitted": false,
-          "tokens": 5186.0,
-          "plugin": "lp_dpo_trunc_recover_v3"
+          "tokens": 5186.0
         },
         {
           "gen": 3,
           "pct": 85.65,
           "admitted": true,
-          "tokens": 2110.5,
-          "plugin": "curator_hardcore_clean_curriculum"
+          "tokens": 2110.5
         },
         {
           "gen": 4,
           "pct": 76.85,
           "admitted": false,
-          "tokens": 3168.2,
-          "plugin": "curator_bounded_state_reasoning"
+          "tokens": 3168.2
         },
         {
           "gen": 5,
           "pct": 85.19,
           "admitted": false,
-          "tokens": 1835.2,
-          "plugin": "curator_concise_correct_first"
+          "tokens": 1835.2
         },
         {
           "gen": 6,
           "pct": 53.24,
           "admitted": false,
-          "tokens": 1394.9,
-          "plugin": "curator_bbh_final"
+          "tokens": 1394.9
         },
         {
           "gen": 7,
           "pct": 87.5,
           "admitted": true,
-          "tokens": 1744.1,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 1744.1
         },
         {
           "gen": 8,
           "pct": 85.65,
           "admitted": false,
-          "tokens": 1277.6,
-          "plugin": "curator_dyck_anti_overthink_v2_fixed"
+          "tokens": 1277.6
         },
         {
           "gen": 9,
           "pct": 85.65,
           "admitted": false,
-          "tokens": 1594.5,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 1594.5
         }
       ]
     },
@@ -507,6 +591,11 @@
       "champion": 78.57,
       "delta_pp": 8.57,
       "omni_v03": 77.5,
+      "gens_run": 4,
+      "l4_gens": 3,
+      "l5_gens": 1,
+      "admits": 1,
+      "status": "OPTIMIZING",
       "retired_by_l6": false,
       "points": [
         {
@@ -519,15 +608,13 @@
           "gen": 1,
           "pct": 78.57,
           "admitted": true,
-          "tokens": 3204.1,
-          "plugin": "fallback_shortest_anti_trunc"
+          "tokens": 3204.1
         },
         {
           "gen": 2,
           "pct": 77.86,
           "admitted": false,
-          "tokens": 3285.6,
-          "plugin": "bambs_d_multi_budget_anti_trunc"
+          "tokens": 3285.6
         }
       ]
     },
@@ -540,6 +627,11 @@
       "champion": 80.9,
       "delta_pp": 1.12,
       "omni_v03": 82.58,
+      "gens_run": 4,
+      "l4_gens": 4,
+      "l5_gens": 0,
+      "admits": 1,
+      "status": "MASTERED",
       "retired_by_l6": false,
       "points": [
         {
@@ -552,15 +644,19 @@
           "gen": 1,
           "pct": 79.21,
           "admitted": false,
-          "tokens": 946.9,
-          "plugin": "mbpp_plus_edge_curator_v2"
+          "tokens": 946.9
         },
         {
           "gen": 2,
           "pct": 80.9,
           "admitted": true,
-          "tokens": 880.6,
-          "plugin": "mbpp_plus_budget_curator_v3_fixed"
+          "tokens": 880.6
+        },
+        {
+          "gen": 4,
+          "pct": 79.21,
+          "admitted": false,
+          "tokens": 865.4
         }
       ]
     },
@@ -573,6 +669,11 @@
       "champion": 45.0,
       "delta_pp": 0.0,
       "omni_v03": null,
+      "gens_run": 2,
+      "l4_gens": 2,
+      "l5_gens": 0,
+      "admits": 0,
+      "status": "OPTIMIZING",
       "retired_by_l6": false,
       "points": [
         {
@@ -585,8 +686,7 @@
           "gen": 1,
           "pct": 40.0,
           "admitted": false,
-          "tokens": 6244.1,
-          "plugin": "cfa_mbsd_curator"
+          "tokens": 6244.1
         }
       ]
     }

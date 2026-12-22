@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./atoll.css?v=20261222" />
+  <link rel="stylesheet" href="./atoll.css?v=20261222b" />
   <script src="../assets/site.js?v=20260930d" defer></script>
-  <script src="./atoll.js?v=20261222" defer></script>
+  <script src="./atoll.js?v=20261222b" defer></script>
 </head>
 <body>
 
@@ -89,34 +89,79 @@
   </header>
 
   <main>
-    <!-- SECTION 01: LIVE PULSE & LEVEL-6 AUTONOMOUS GOVERNOR -->
+    <!-- SECTION 01: ANIMATED 7-RING LIVE ENGINE, DIRECTION BOARD & REAL THOUGHT STREAM -->
     <section class="sec" id="live-pulse">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="sec-idx" data-en="01 · REAL-TIME STREAM" data-zh="01 · 实时实验流">01 · REAL-TIME STREAM</span>
-            <h2 data-en="What the system is running right now" data-zh="系统此刻正在自主做什么">What the system is running right now</h2>
-            <p class="sec-desc" data-en="Read-only public telemetry sanitized of all infrastructure details. Updated automatically from our active Atoll Level-6 and Multi-Turn Docker evaluation pipelines." data-zh="严格脱敏的只读公开遥测（剥离一切集群与内部路径细节），自动同步 Atoll Level-6 自主调度与多轮 Docker 容器评测的实时状态。">Read-only public telemetry sanitized of all infrastructure details. Updated automatically from our active Atoll Level-6 and Multi-Turn Docker evaluation pipelines.</p>
+            <span class="sec-idx" data-en="01 · LIVE EVOLUTION ENGINE" data-zh="01 · 实时自进化引擎">01 · LIVE EVOLUTION ENGINE</span>
+            <h2 data-en="Live Loop, Active Directions &amp; Model Thinking" data-zh="七环运转动画、优化方向与模型实时思考">Live Loop, Active Directions &amp; Model Thinking</h2>
+            <p class="sec-desc" data-en="Watch the 7-Ring closed loop pulse in real time: see cumulative generations executed, which directions are optimizing right now versus already mastered, and read sanitized live hypotheses directly from the model." data-zh="直观观测七环自进化引擎实时运转：查看累计已跑代数、当前正在攻克与已经优化完的方向对比，并直接阅读模型最新的真实思考假设与自创算法。">Watch the 7-Ring closed loop pulse in real time: see cumulative generations executed, which directions are optimizing right now versus already mastered, and read sanitized live hypotheses directly from the model.</p>
           </div>
           <span class="mono" style="font-size:12px;color:var(--ink-3)" id="lastSyncTime">—</span>
         </div>
 
-        <div class="pulse-grid">
-          <div class="card">
+        <!-- TOP ROW: ANIMATED 7-RING ORBITAL + 2-LANE DIRECTION BOARD -->
+        <div class="engine-grid">
+          <div class="card ring-card">
             <div class="card-head">
-              <span class="card-title" data-en="Active Evolution &amp; Verification Tracks" data-zh="正在运行的进化与评测赛道">Active Evolution &amp; Verification Tracks</span>
-              <span class="card-meta" data-en="Auto-refresh · 90s" data-zh="每 90 秒自动刷新">Auto-refresh · 90s</span>
+              <span class="card-title" data-en="7-Ring Closed Loop · Live Telemetry" data-zh="七环自进化闭环 · 实时脉动">7-Ring Closed Loop · Live Telemetry</span>
+              <span class="card-meta" data-en="Active rings glow emerald" data-zh="青色节点 = 当前活跃环节">Active rings glow emerald</span>
             </div>
-            <ul class="live-list" id="liveTasksList"></ul>
+            <div class="ring-stage" id="ringOrbitalStage"></div>
+            <div class="ring-metrics-row" id="ringMetricsRow"></div>
           </div>
 
           <div class="card">
             <div class="card-head">
-              <span class="card-title" data-en="Level-6 Autonomous Meta-Governor" data-zh="Level-6 自主元总指挥决策日志">Level-6 Autonomous Meta-Governor</span>
-              <span class="card-meta" data-en="On-Weight 9B Brain" data-zh="9B 权重自主决策">On-Weight 9B Brain</span>
+              <span class="card-title" data-en="Optimization Directions · Live vs. Mastered" data-zh="优化方向总览 · 正在攻克 vs 已完成">Optimization Directions · Live vs. Mastered</span>
+              <span class="card-meta" data-en="Auto-refresh · 90s" data-zh="每 90 秒同步">Auto-refresh · 90s</span>
             </div>
-            <div class="gov-block" id="governorLog"></div>
+            <div class="lane-title">
+              <span><span class="dot-sm"></span><span data-en="Optimizing right now" data-zh="正在优化的方向">Optimizing right now</span></span>
+              <span data-en="Live pipeline stage" data-zh="实时阶段进度">Live pipeline stage</span>
+            </div>
+            <ul class="live-list" id="liveTasksList"></ul>
+
+            <div class="mastered-divider"></div>
+            <div class="lane-title">
+              <span data-en="✓ Already optimized &amp; consolidated" data-zh="✓ 已经优化完成的方向">✓ Already optimized &amp; consolidated</span>
+              <span data-en="Gens · Base → Peak" data-zh="代数 · 基线 → 峰值">Gens · Base → Peak</span>
+            </div>
+            <div class="mastered-grid" id="masteredGrid"></div>
           </div>
+        </div>
+
+        <!-- LIVE MODEL THOUGHT STREAM CONSOLE -->
+        <div class="thought-console" aria-live="polite">
+          <div class="tc-bar">
+            <div class="tc-bar-left">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-en="LIVE MODEL THOUGHT STREAM · REAL SANITIZED HYPOTHESES" data-zh="模型实时思考流 · 真实进化假设与策略决策">LIVE MODEL THOUGHT STREAM · REAL SANITIZED HYPOTHESES</span>
+            </div>
+            <div class="tc-controls">
+              <button type="button" class="tc-btn" id="tcPrev">◀</button>
+              <button type="button" class="tc-btn" id="tcPause">❚❚ Pause</button>
+              <button type="button" class="tc-btn" id="tcNext">▶</button>
+            </div>
+          </div>
+          <div class="tc-body">
+            <div class="tc-meta-strip" id="tcMetaStrip"></div>
+            <div class="tc-text" id="tcText"></div>
+            <div class="tc-foot">
+              <span id="tcOutcome">—</span>
+              <div class="tc-dots" id="tcDots"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL-6 GOVERNOR LOG -->
+        <div class="card" style="margin-top:22px">
+          <div class="card-head">
+            <span class="card-title" data-en="Level-6 Autonomous Meta-Governor · Outer-Loop Decisions" data-zh="Level-6 自主元总指挥 · 外循环止损与调度记录">Level-6 Autonomous Meta-Governor · Outer-Loop Decisions</span>
+            <span class="card-meta" data-en="On-Weight 9B Brain" data-zh="9B 权重自主决策">On-Weight 9B Brain</span>
+          </div>
+          <div class="gov-block" id="governorLog"></div>
         </div>
       </div>
     </section>
